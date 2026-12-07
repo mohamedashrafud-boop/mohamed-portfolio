@@ -38,8 +38,8 @@ img{display:block;max-width:100%}
 .sec-h p{max-width:34ch;text-align:right;color:var(--ink-2);font-size:14.5px;line-height:1.5;margin:0}
 .sec-h p a{display:inline-block;margin-top:8px;color:var(--ink);font-weight:600;font-size:13.5px}
 section{scroll-margin-top:80px}
-.pill-btn{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;transition:transform .25s ease}
-.pill-btn i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;transition:transform .3s ease}
+.pill-btn{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;transition:transform .25s ease,background-color .25s ease,color .25s ease}
+.pill-btn i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;transition:transform .3s ease,background-color .25s ease,color .25s ease}
 .pill-btn:hover{transform:translateY(-2px)}
 .pill-btn:hover i{transform:rotate(-45deg)}
 .pb-dark{background:var(--ink);color:#fff}.pb-dark i{background:var(--y);color:var(--ink)}
@@ -343,6 +343,49 @@ footer .mono{color:rgba(255,255,255,.45)}
 .cme .hand{color:#fff}
 .chips span::before{outline:none}
 .top.onhero .brand{color:#fff;transition:color .3s}
+
+/* button hover colours */
+.pb-dark:hover{background:var(--y);color:#fff}.pb-dark:hover i{background:#fff;color:var(--y)}
+.pb-w:hover{background:var(--ink);color:#fff}.pb-w:hover i{background:var(--y);color:#fff}
+.pb-y:hover{background:var(--ink);color:#fff}.pb-y:hover i{background:var(--y);color:#fff}
+.wc.dark .pb-dark:hover{background:var(--y);color:#fff}
+.cv .dl{transition:background-color .25s ease}
+.cv:hover .dl{background:var(--y)}.cv:hover .dl i{background:#fff;color:var(--y)}
+.mail{transition:color .25s}.mail:hover{color:var(--y-l)}.mail i{transition:background-color .25s,transform .3s}.mail:hover i{background:#fff;color:var(--y);transform:rotate(-45deg)}
+.hbot .row a.u,.rcard .bt a.u,.still a,.vpdf,.sec-h p a{transition:color .2s}
+.hbot .row a.u:hover{color:#FFD7C4}.rcard .bt a.u:hover{color:var(--y-l)}.still a:hover,.vpdf:hover,.sec-h p a:hover{color:var(--y)}
+summary{transition:color .2s}summary:hover{color:var(--y)}summary:hover i{border-color:var(--y)}
+/* faq answer animation */
+details .ans{overflow:hidden}
+
+/* ---------- sprints animation ---------- */
+.ptrack{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:-6px 0 26px}
+.pline{position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.pline i{position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--pp,0));background:var(--y)}
+.pnode{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pnode b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:500;background:var(--bg);border:1.5px solid rgba(17,17,17,.2);color:var(--ink-3);transition:background .35s,border-color .35s,color .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pnode span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);transition:color .35s}
+.pnode.on b{background:var(--y);border-color:var(--y);color:#fff;transform:scale(1.12)}
+.pnode.on span{color:var(--ink)}
+.pc{opacity:0;transform:translateY(48px) scale(.97);clip-path:inset(18% 0 0 0 round var(--r));transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),clip-path .9s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;transition-delay:calc(var(--d,0) * 110ms)}
+.pc.in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round var(--r))}
+.pc.in:hover{transform:translateY(-6px);box-shadow:0 24px 40px -26px rgba(17,17,17,.45);transition-delay:0s}
+.pc.act{box-shadow:0 0 0 2px var(--y),0 24px 40px -28px rgba(17,17,17,.4)}
+.pc.dark.act{box-shadow:0 0 0 2px var(--y-l),0 24px 40px -28px rgba(0,0,0,.6)}
+.gn{position:absolute;right:-4px;bottom:-34px;font-family:var(--display);font-weight:900;font-size:clamp(120px,13vw,200px);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(17,17,17,.1);pointer-events:none;transform:translateY(var(--py,0px));transition:-webkit-text-stroke-color .4s}
+.pc.dark .gn{-webkit-text-stroke-color:rgba(255,255,255,.12)}
+.pc.yel .gn{-webkit-text-stroke-color:rgba(255,255,255,.22)}
+#p4 .gn{-webkit-text-stroke-color:rgba(152,60,31,.2)}
+.pc.act .gn{-webkit-text-stroke-color:var(--y)}
+.pc.dark.act .gn{-webkit-text-stroke-color:var(--y-l)}
+.pc.yel.act .gn{-webkit-text-stroke-color:rgba(255,255,255,.55)}
+.pc h3{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pc.in:hover h3{transform:translateX(6px)}
+.lb{display:inline-flex;align-items:center;gap:6px}
+.loop{width:13px;height:13px;animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:600px){.pnode span{display:none}.gn{font-size:110px}}
+@media (prefers-reduced-motion:reduce){.pc{opacity:1;transform:none;clip-path:none}.loop{animation:none}}
 </style>
 
 </head>
@@ -461,16 +504,16 @@ footer .mono{color:rgba(255,255,255,.45)}
 </section>
 
 <!-- PROCESS -->
-<section class="proc">
+<section class="proc" id="proc">
   <div class="wrap">
     <div class="sec-h"><h2 class="split">Sprints, from first sketch to handoff</h2><p>Every project runs in short sprints, with a meeting on a fixed day each week, so you always see where things are.</p></div>
     <div class="prow">
-      <div class="pc yel rv" id="p1"><div class="meta"><span class="mono">01</span><span class="mono">Start</span></div><h3>Discover</h3><p>Goals, users and limits, agreed before a single screen is drawn.</p></div>
-      <div class="pc dark rv"><div class="meta"><span class="mono">02</span><span class="mono">Every sprint</span></div><h3>Design</h3><p>Flows and UI in weekly sprints, reviewed with you on the same day each week.</p></div>
+      <div class="pc yel" data-i="0" id="p1"><span class="gn" aria-hidden="true">01</span><div class="meta"><span class="mono">01</span><span class="mono lb">Start</span></div><h3>Discover</h3><p>Goals, users and limits, agreed before a single screen is drawn.</p></div>
+      <div class="pc dark" data-i="1"><span class="gn" aria-hidden="true">02</span><div class="meta"><span class="mono">02</span><span class="mono lb"><svg class="loop" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.6h-2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Every sprint</span></div><h3>Design</h3><p>Flows and UI in weekly sprints, reviewed with you on the same day each week.</p></div>
     </div>
     <div class="prow">
-      <div class="pc rv"><div class="meta"><span class="mono">03</span><span class="mono">Every sprint</span></div><h3>Prototype</h3><p>Clickable prototypes early, so you can try the product before it is built.</p></div>
-      <div class="pc yel rv" id="p4" style="background:var(--y-soft)"><div class="meta"><span class="mono">04</span><span class="mono">End</span></div><h3>Handoff &amp; support</h3><p>Specs, components and a design system developers can build from, and I stay close during the build.</p></div>
+      <div class="pc " data-i="2"><span class="gn" aria-hidden="true">03</span><div class="meta"><span class="mono">03</span><span class="mono lb"><svg class="loop" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.6h-2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Every sprint</span></div><h3>Prototype</h3><p>Clickable prototypes early, so you can try the product before it is built.</p></div>
+      <div class="pc yel" data-i="3" id="p4" style="background:var(--y-soft)"><span class="gn" aria-hidden="true">04</span><div class="meta"><span class="mono">04</span><span class="mono lb">End</span></div><h3>Handoff &amp; support</h3><p>Specs, components and a design system developers can build from, and I stay close during the build.</p></div>
     </div>
   </div>
 </section>
@@ -513,12 +556,12 @@ footer .mono{color:rgba(255,255,255,.45)}
     <div><h2 class="split">Questions, answered</h2>
       <div class="still rv"><span class="av" aria-hidden="true"></span><div><p>Still deciding? Send a few lines about your product and I'll reply with an honest take.</p><a href="mailto:mohamedashrafud@gmail.com">Write to me</a></div></div></div>
     <div class="qa rv">
-      <details open><summary>How do we get started? <i>+</i></summary><p>Send me a few lines by email or WhatsApp about your product and where you're stuck. We take it from there.</p></details>
-      <details><summary>How does a project run? <i>+</i></summary><p>In short sprints. We meet on a fixed day each week, you see the progress, and we decide the next step together.</p></details>
-      <details><summary>Do you design in Arabic and English? <i>+</i></summary><p>Yes. I design bilingual products with proper right-to-left layouts, not just mirrored screens.</p></details>
-      <details><summary>Do you work with teams outside Egypt? <i>+</i></summary><p>Yes. I work with teams in Egypt and Saudi Arabia, remotely.</p></details>
-      <details><summary>Do you work with developers? <i>+</i></summary><p>Closely. I prepare specs, components and a handoff developers can build from, and stay available during the build.</p></details>
-      <details><summary>Are you open to full-time roles? <i>+</i></summary><p>Yes. I'm open to full-time Product and UI/UX roles, and selected freelance projects.</p></details>
+      <details open><summary>How do we get started? <i>+</i></summary><div class="ans"><p>Send me a few lines by email or WhatsApp about your product and where you're stuck. We take it from there.</p></div></details>
+      <details><summary>How does a project run? <i>+</i></summary><div class="ans"><p>In short sprints. We meet on a fixed day each week, you see the progress, and we decide the next step together.</p></div></details>
+      <details><summary>Do you design in Arabic and English? <i>+</i></summary><div class="ans"><p>Yes. I design bilingual products with proper right-to-left layouts, not just mirrored screens.</p></div></details>
+      <details><summary>Do you work with teams outside Egypt? <i>+</i></summary><div class="ans"><p>Yes. I work with teams in Egypt and Saudi Arabia, remotely.</p></div></details>
+      <details><summary>Do you work with developers? <i>+</i></summary><div class="ans"><p>Closely. I prepare specs, components and a handoff developers can build from, and stay available during the build.</p></div></details>
+      <details><summary>Are you open to full-time roles? <i>+</i></summary><div class="ans"><p>Yes. I'm open to full-time Product and UI/UX roles, and selected freelance projects.</p></div></details>
     </div>
   </div>
 </section>
@@ -545,6 +588,17 @@ footer .mono{color:rgba(255,255,255,.45)}
 </footer>
 
 <script>
+/* always start at the top on reload */
+(function(){
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+  function top(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,0);h.style.scrollBehavior=b;}
+  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  top();addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();setTimeout(top,0);});
+  /* in-page links scroll without adding #section to the address */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+    var t=id==='top'||!id?document.body:document.getElementById(id);if(!t)return;e.preventDefault();
+    if(t===document.body)window.scrollTo({top:0,behavior:'smooth'});else t.scrollIntoView({behavior:'smooth',block:'start'});});
+})();
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* split headings into words */
@@ -572,11 +626,20 @@ footer .mono{color:rgba(255,255,255,.45)}
       var a=nx.getBoundingClientRect().top,b=c.getBoundingClientRect().top,h=c.offsetHeight;var p=Math.max(0,Math.min(1,1-(a-b)/h));
       c.style.transform='scale('+(1-p*0.05)+')';c.style.filter='brightness('+(1-p*0.12)+')';});}
 
+  /* sprints: cards reveal in order, track fills with scroll */
+  var pcs=[].slice.call(document.querySelectorAll('.pc'));
+  pcs.forEach(function(c,i){c.style.setProperty('--d',i%2);});
+  var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');pio.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
+  pcs.forEach(function(c){pio.observe(c);});
+  function sprints(){var vh=innerHeight,f=pcs[0].getBoundingClientRect(),l=pcs[3].getBoundingClientRect();var p=(vh*0.62-f.top)/((l.bottom-f.top)||1);p=Math.max(0,Math.min(1,p));
+var step=Math.min(3,Math.floor(p*4-0.001));if(p<=0.02)step=-1;
+pcs.forEach(function(c,i){c.classList.toggle('act',i===step);
+      if(!rm){var b=c.getBoundingClientRect();c.querySelector('.gn').style.setProperty('--py',((b.top+b.height/2-vh/2)*-0.08).toFixed(1)+'px');}});}
   /* nav: active section */
   var links=[].slice.call(document.querySelectorAll('.nav a')),secs=links.map(function(a){return document.getElementById(a.dataset.s);});
   function spy(){var y=innerHeight*0.35,on=-1;secs.forEach(function(s,i){var b=s.getBoundingClientRect();if(b.top<y&&b.bottom>y)on=i;});links.forEach(function(a,i){a.classList.toggle('on',i===on);});}
 
-  var tk=false;function tick(){tk=false;stmt();stack();spy();}
+  var tk=false;function tick(){tk=false;stmt();stack();sprints();spy();}
   addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(tick);}},{passive:true});
   addEventListener('resize',tick);tick();
 
@@ -594,6 +657,14 @@ footer .mono{color:rgba(255,255,255,.45)}
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
   function hdr(){top.classList.toggle('show',innerWidth<=900||scrollY>hc.offsetHeight+12);top.classList.toggle('onhero',scrollY<hc.offsetHeight-60);}
   addEventListener('scroll',hdr,{passive:true});hdr();
+  /* faq: animated, one open at a time */
+  var dets=[].slice.call(document.querySelectorAll('.qa details'));
+  function animate(d,open){var a=d.querySelector('.ans');if(d._an)d._an.cancel();
+    if(open){d.open=true;var h=a.scrollHeight;d._an=a.animate([{height:'0px',opacity:0,transform:'translateY(-6px)'},{height:h+'px',opacity:1,transform:'none'}],{duration:rm?0:380,easing:'cubic-bezier(.2,.8,.2,1)'});d._an.onfinish=function(){d._an=null;};}
+    else{var h2=a.offsetHeight;d._an=a.animate([{height:h2+'px',opacity:1},{height:'0px',opacity:0}],{duration:rm?0:280,easing:'ease'});d._an.onfinish=function(){d.open=false;d._an=null;};}}
+  dets.forEach(function(d){d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();var willOpen=!d.open||d._closing;
+    if(d.open&&!d._an){animate(d,false);return;}
+    if(!d.open){dets.forEach(function(o){if(o!==d&&o.open)animate(o,false);});animate(d,true);}});});
   /* mobile menu */
   var mb=document.getElementById('menub'),nv=document.getElementById('nav');
   mb.addEventListener('click',function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});
