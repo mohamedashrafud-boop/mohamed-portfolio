@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FDCC31">
+<meta name="theme-color" content="#983C1F">
 <link rel="icon" type="image/png" href="assets/v2/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mohamed Ashraf · Product & UI/UX Designer">
@@ -16,7 +16,7 @@
 <style>
 :root{
   --bg:#F4F1EA;--card:#FFFFFF;--beige:#ECE7DC;--ink:#111111;--ink-2:#57534C;--ink-3:#8C877E;
-  --line:rgba(17,17,17,.12);--y:#FDCC31;--y-soft:#FCE7A2;--dark:#121212;
+  --line:rgba(17,17,17,.12);--y:#983C1F;--y-soft:#F1DDD5;--y-l:#E58A66;--on-y:#FFFFFF;--dark:#121212;
   --display:"Schibsted Grotesk","Inter",system-ui,sans-serif;
   --body:"Inter",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
@@ -70,7 +70,7 @@ section{scroll-margin-top:80px}
 /* ---------- hero (matches the Figma reference) ---------- */
 .hero{padding:12px}
 .hcard{position:relative;aspect-ratio:1512/705.6;min-height:600px;max-height:calc(100svh - 24px);width:100%;border-radius:24px;overflow:hidden;isolation:isolate;
-  background:radial-gradient(60% 75% at 52% 42%,#FFE27A 0%,#FDCC31 45%,#F4B51C 80%,#EDA912 100%)}
+  background:radial-gradient(60% 75% at 52% 42%,#C9643C 0%,#A8452A 40%,#8E381D 75%,#7A2F17 100%)}
 .hstage{position:absolute;inset:0}
 .hbrand{position:absolute;left:36px;top:38px;z-index:4;display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
 .hbrand span{width:34px;height:34px;border-radius:50%;background:#fff url('assets/v2/av.jpg') center/cover;box-shadow:0 0 0 2px #fff}
@@ -111,7 +111,7 @@ section{scroll-margin-top:80px}
 .hpanel nav a{font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;padding:9px 10px;border-radius:999px;transition:background .2s}
 .hpanel nav a:hover{background:rgba(17,17,17,.06)}
 .hpanel h1{font-family:var(--display);font-weight:600;font-size:clamp(22px,1.85vw,29px);line-height:1.14;letter-spacing:-.035em;margin:41px 0 0}
-.hpanel h1 em{font-style:normal;color:#8F6400}
+.hpanel h1 em{font-style:normal;color:var(--y)}
 .hpanel .sp{flex:1}
 .hpanel .lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:14px}
 .cv{display:block;background:#F2ECE1;border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
@@ -122,7 +122,7 @@ section{scroll-margin-top:80px}
 .cv:hover .dl i{transform:rotate(-45deg)}
 .vpdf{display:block;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);text-decoration:none}
 .avail2{margin-top:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.avail2 span{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#8F6400}
+.avail2 span{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--y)}
 .avail2 small{display:block;margin-top:9px;font-size:13px;color:var(--ink-2)}
 .dot{width:7px;height:7px;border-radius:50%;background:#26B562;box-shadow:0 0 0 0 rgba(38,181,98,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(38,181,98,0)}100%{box-shadow:0 0 0 0 rgba(38,181,98,0)}}
@@ -143,7 +143,7 @@ section{scroll-margin-top:80px}
   .hbot{left:20px;bottom:20px;width:auto}
   .hbot .role,.trust{display:none}
   .hpanel{position:relative;inset:auto;width:auto;min-width:0;margin:-110px 8px 8px;padding:20px;box-shadow:0 -12px 30px -18px rgba(0,0,0,.35)}
-  .hstage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;z-index:3;pointer-events:none;background:linear-gradient(rgba(242,180,28,0),#F2B41C 92%)}
+  .hstage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;z-index:3;pointer-events:none;background:linear-gradient(rgba(138,54,27,0),#8A361B 92%)}
   .hpanel nav{display:none}
   .ptop{margin:0 0 18px}
   .hpanel{animation-delay:1.5s}
@@ -304,7 +304,7 @@ details p{margin:0 0 20px;max-width:60ch;color:var(--ink-2);font-size:15px;line-
 .cbox .bt{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .cbox .mono{color:rgba(255,255,255,.6);text-align:right;line-height:1.6}
 .cme{position:relative;border-radius:26px;background:var(--y);overflow:hidden;min-height:460px}
-.cme img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto}
+.cme img{position:absolute;bottom:-14%;left:50%;transform:translateX(-50%);height:112%;width:auto;max-width:none}
 .cme .hand{position:absolute;left:24px;top:22px;font-size:26px;transform:rotate(-5deg)}
 footer{background:var(--dark);color:#fff;border-radius:26px;margin:0 12px 12px;padding:44px clamp(20px,3vw,40px) 22px;overflow:hidden}
 .fgrid{display:grid;grid-template-columns:2fr repeat(2,minmax(0,.5fr));gap:30px}
@@ -327,6 +327,22 @@ footer .mono{color:rgba(255,255,255,.45)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.split .wd{transform:none}.rv{opacity:1;transform:none}.stmt h2 .w{opacity:1}}
+
+/* accent: #983C1F (text on the accent is white) */
+.pb-dark i,.pb-w i,.pb-y,.cv .dl i,.mail i,details[open] summary i{color:var(--on-y)}
+.pb-y i{background:#fff;color:var(--y)}
+.soc a:hover{color:#fff}
+.hbrand,.hbot .role,.hbot .row a.u,.trust p{color:#fff}
+.hname .tag{color:rgba(255,255,255,.7)}
+.trust .faces b{box-shadow:0 0 0 2px #8E381D}
+.stat b{background:linear-gradient(transparent 58%,var(--y-soft) 58%,var(--y-soft) 92%,transparent 92%)}
+.wc.dark .stat b,.cbox h2 em,.end h2 em{color:var(--y-l)}
+.fcol a:hover{color:var(--y-l)}
+.pc.yel{color:#fff}.pc.yel .mono{color:rgba(255,255,255,.65)}.pc.yel p{color:rgba(255,255,255,.9)}
+#p4{color:var(--ink)}#p4 .mono{color:var(--ink-3)}#p4 p{color:var(--ink-2)}
+.cme .hand{color:#fff}
+.chips span::before{outline:none}
+.top.onhero .brand{color:#fff;transition:color .3s}
 </style>
 
 </head>
@@ -512,7 +528,7 @@ footer .mono{color:rgba(255,255,255,.45)}
   <div class="cg">
     <div class="cbox rv"><h2 class="split">Your next product starts with <em>one short message.</em></h2>
       <div class="bt"><a class="pill-btn pb-y" href="mailto:mohamedashrafud@gmail.com">Write to me <i>→</i></a><span class="mono">● Available for work<br>mohamedashrafud@gmail.com</span></div></div>
-    <div class="cme rv"><span class="hand">let's talk ↓</span><img src="assets/v2/mefull.webp" alt="" loading="lazy"></div>
+    <div class="cme rv"><span class="hand">let's talk ←</span><img src="assets/v2/cta.webp" alt="" loading="lazy"></div>
   </div>
 </section>
 </main>
@@ -576,7 +592,7 @@ footer .mono{color:rgba(255,255,255,.45)}
   function fit(){var desk=innerWidth>900;var avail=desk?hc.clientWidth*0.705-36:hc.clientWidth-32;hn.style.fontSize='100px';var w=hn.scrollWidth;var fs=100*avail/w;
     if(desk)fs=Math.min(fs,hc.clientHeight*0.62);hn.style.fontSize=fs+'px';}
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
-  function hdr(){top.classList.toggle('show',innerWidth<=900||scrollY>hc.offsetHeight+12);}
+  function hdr(){top.classList.toggle('show',innerWidth<=900||scrollY>hc.offsetHeight+12);top.classList.toggle('onhero',scrollY<hc.offsetHeight-60);}
   addEventListener('scroll',hdr,{passive:true});hdr();
   /* mobile menu */
   var mb=document.getElementById('menub'),nv=document.getElementById('nav');
