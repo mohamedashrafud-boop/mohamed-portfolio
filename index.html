@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Schibsted+Grotesk:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@600;700&display=swap">
 <style>
 :root{
-  --bg:#F4F1EA;--card:#FFFFFF;--beige:#ECE7DC;--ink:#111111;--ink-2:#57534C;--ink-3:#8C877E;
+  --bg:#F4F1EA;--card:#FFFFFF;--beige:#ECE7DC;--ink:#111111;--ink-2:#57534C;--ink-3:#6A655D;
   --line:rgba(17,17,17,.12);--y:#983C1F;--y-soft:#F1DDD5;--y-l:#E58A66;--on-y:#FFFFFF;--dark:#121212;
   --display:"Schibsted Grotesk","Inter",system-ui,sans-serif;
   --body:"Inter",system-ui,sans-serif;
@@ -30,7 +30,7 @@ body{font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidde
 a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1440px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-3)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink-3)}
 .hand{font-family:var(--hand);font-weight:700}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
 .sec-h h2{font-family:var(--display);font-weight:800;font-size:clamp(38px,4.6vw,68px);letter-spacing:-.045em;line-height:1;margin:0}
@@ -386,6 +386,55 @@ details .ans{overflow:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:600px){.pnode span{display:none}.gn{font-size:110px}}
 @media (prefers-reduced-motion:reduce){.pc{opacity:1;transform:none;clip-path:none}.loop{animation:none}}
+
+/* ---------- review fixes: contrast, sizes, touch targets, mobile ---------- */
+.wc.dark .mono,.wc.dark .sub,.pc.dark .mono,.rcard .mono,footer .mono,.cbox .mono,.fb{color:rgba(255,255,255,.72)}
+.pc.yel .mono{color:rgba(255,255,255,.9)}#p4 .mono{color:#5F5A53}
+.wc.beige .mono,.wc.beige .sub{color:#5F5A53}
+.hname .tag{color:rgba(255,255,255,.92);font-size:12px}
+.clients .head span:last-child,.wc .sub,.facts span,.tags span,.tools span,.hbot .role{font-size:13px}
+.hpanel .lab,.vpdf,.avail2 span{font-size:12px}
+.fb{font-size:13px}
+.menu-b:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.brand{padding:4px 16px 4px 4px;border-radius:999px;transition:background-color .3s,color .3s,box-shadow .3s}
+.top.bar .brand{color:var(--ink);background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.menu-b{box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.vpdf{padding:8px 0;margin-top:8px}
+.sec-h p a,.still a,.rcard .bt a.u,.fb a{padding:8px 0}
+@media (max-width:900px){
+  .brand{min-height:44px}.menu-b{box-sizing:border-box;min-height:44px;padding:12px 18px;font-size:14px}
+  .soc a{width:44px;height:44px}
+  .sec-h p a,.still a,.rcard .bt a.u,.fb a,.vpdf{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .sec-h p a,.still a,.vpdf{margin-top:0}
+  .fcol a{padding:0;min-height:44px;display:flex;align-items:center;font-size:15px}
+  .wc .ft{margin-top:20px}
+  .pc p{max-width:calc(100% - 84px)}
+  .gn{font-size:84px;right:4px;bottom:-14px}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .cbox .bt{margin-top:40px}.cbox .mono{text-align:left}
+  .mail{font-size:min(4.9vw,30px);gap:10px;white-space:nowrap;min-height:44px}
+  .fb{align-items:center}
+}
+@media (min-width:600px) and (max-width:900px){.hme{width:660px;left:calc(50% - 448px);top:84px}}
+/* button arrows: drawn icon instead of the small text glyph */
+.pill-btn i,.cv .dl i,.mail i{font-size:0;flex:none}
+.pill-btn i::before,.cv .dl i::before,.mail i::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
+.hbot .row .pill-btn i::before,.cv .dl i::before,.mail i::before{width:20px;height:20px}
+:root{--arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h14M11 4l6 6-6 6'/%3E%3C/svg%3E")}
+/* mobile work cards: compact, and stacked on scroll when they fit the screen (.stk is set in JS) */
+@media (max-width:900px){
+  .wc{margin-bottom:20px;grid-template-rows:auto 1fr}
+  .wc .im{margin:10px 10px 0;aspect-ratio:15/8}
+  .wc .tx{padding:18px 20px 20px}
+  .wc h3{margin-top:12px;font-size:clamp(34px,9.6vw,52px)}
+  .wc .sub{margin:8px 0 12px}
+  .wc p{font-size:14.5px;line-height:1.5;max-width:52ch}
+  .wc .tags{margin-top:14px;max-height:29px;overflow:hidden}
+  .wc .ft{margin-top:auto;padding-top:16px;border-top:0}
+  .wc .stat{display:none}
+  .wc .ft .pill-btn{width:100%;justify-content:space-between;min-height:46px}
+  .stack.stk .wc{position:sticky;top:calc(74px + var(--i)*9px);height:var(--ch);will-change:transform}
+}
 </style>
 
 </head>
@@ -397,7 +446,7 @@ details .ans{overflow:hidden}
       <a href="#work" data-s="work">Work</a><a href="#about" data-s="about">About</a><a href="#contact" data-s="contact">Contact</a>
     </nav>
     <button class="menu-b" id="menub" aria-expanded="false" aria-controls="nav">Menu</button>
-    <a class="pill-btn pb-dark" href="mailto:mohamedashrafud@gmail.com">Hire me <i>→</i></a>
+    <a class="pill-btn pb-dark" href="mailto:mohamedashrafud@gmail.com">Hire me <i aria-hidden="true"></i></a>
   </div>
 </header>
 
@@ -411,7 +460,7 @@ details .ans{overflow:hidden}
       <img class="hme" id="hme" src="assets/v2/me.webp" alt="Illustration of Mohamed Ashraf smiling, in a black hoodie">
       <div class="hbot">
         <span class="role seq" style="--t:2.0s">Product &amp; UI/UX designer</span>
-        <div class="row seq" style="--t:2.15s"><a class="pill-btn pb-w" href="#work">View my work <i>→</i></a><a class="u" href="#contact">Get in touch</a></div>
+        <div class="row seq" style="--t:2.15s"><a class="pill-btn pb-w" href="#work">View my work <i aria-hidden="true"></i></a><a class="u" href="#contact">Get in touch</a></div>
         <div class="trust seq" style="--t:2.3s"><div class="faces" aria-hidden="true"><b>N</b><b>AW</b><b>D</b><b>+9</b></div><p>Worked with teams in Egypt and Saudi Arabia</p></div>
       </div>
     </div>
@@ -420,7 +469,7 @@ details .ans{overflow:hidden}
       <h1 class="seq" style="--t:2.1s">Hi, I'm <em>Mohamed</em>. I turn ideas on paper into <em>clear, usable</em> products for teams and founders.</h1>
       <div class="sp"></div>
       <span class="lab seq" style="--t:2.3s">Résumé</span>
-      <a class="cv seq" style="--t:2.4s" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/Mohamed_Ashraf_UI_UX_Designer_CV.pdf" target="_blank" rel="noopener"><b>Mohamed Ashraf</b><small>Product &amp; UI/UX designer · Alexandria, Egypt</small><span class="dl">Download CV <i>→</i></span></a>
+      <a class="cv seq" style="--t:2.4s" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/Mohamed_Ashraf_UI_UX_Designer_CV.pdf" target="_blank" rel="noopener"><b>Mohamed Ashraf</b><small>Product &amp; UI/UX designer · Alexandria, Egypt</small><span class="dl">Download CV <i aria-hidden="true"></i></span></a>
       <a class="vpdf seq" style="--t:2.5s" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/Mohamed_Ashraf_UI_UX_Designer_CV.pdf" target="_blank" rel="noopener">View PDF · CV</a>
       <div class="avail2 seq" style="--t:2.6s"><span><span class="dot"></span>Available for work</span></div>
     </aside>
@@ -442,8 +491,8 @@ details .ans{overflow:hidden}
     <div class="chips rv"><span>Figma</span><span>Design systems</span><span>Prototyping</span><span>UX research</span><span>Arabic RTL</span><span>Dev handoff</span><span>AI-assisted design</span></div>
     <div class="cols rv">
       <div><h3>What I do</h3><p>Design websites, dashboards and mobile apps, from the first rough sketch to screens developers can build.</p></div>
-      <div><h3>Who it's for</h3><p>Startups, agencies and growing companies in Egypt and Saudi Arabia that need a product people get right away.</p></div>
-      <div><h3>What you get</h3><p>Clear flows, a clean UI, a design system that keeps it consistent, and a handoff that saves your team time.</p></div>
+      <div><h3>Who I work with</h3><p>Product teams, startups and agencies in Egypt and Saudi Arabia, side by side with developers and founders.</p></div>
+      <div><h3>What I bring</h3><p>Clear flows, a clean UI, a design system that keeps it consistent, and a handoff that saves your team time.</p></div>
     </div>
   </div>
 </section>
@@ -458,8 +507,8 @@ details .ans{overflow:hidden}
         <div class="tx"><div class="meta"><span class="mono">01 / 05</span><span class="mono">Product design</span></div>
           <h3>Nuqtah</h3><div class="sub">Web3 loyalty platform · KSA</div>
           <p>A customer-engagement platform with an NFT marketplace, built for people who had never used Web3. The job was to make it feel familiar.</p>
-          <div class="tags"><span>Website</span><span>Dashboard</span><span>Wallet</span><span>Design system</span></div>
-          <div class="ft"><div class="stat"><b>01</b></div><a class="pill-btn pb-dark" href="https://www.behance.net/gallery/257266191/Nuqtah-Web3-Customer-Website-Design-System" target="_blank" rel="noopener">View case study <i>→</i></a></div></div>
+          <div class="tags"><span>Design system</span><span>Website</span><span>Dashboard</span><span>Wallet</span></div>
+          <div class="ft"><div class="stat"><b>01</b></div><a class="pill-btn pb-dark" href="https://www.behance.net/gallery/257266191/Nuqtah-Web3-Customer-Website-Design-System" target="_blank" rel="noopener">View case study <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_nuq.jpg" alt="Nuqtah website and wallet screens" loading="lazy"></div>
       </article>
 
@@ -468,7 +517,7 @@ details .ans{overflow:hidden}
           <h3>FlyDrive</h3><div class="sub">Car rental app · KSA</div>
           <p>Renters were leaving before they finished a booking. I traced where and why, then rebuilt the flow around what they need to decide.</p>
           <div class="tags"><span>UX audit</span><span>User flows</span><span>Mobile app</span><span>UI</span></div>
-          <div class="ft"><div class="stat"><b>02</b></div><a class="pill-btn pb-dark" href="https://www.behance.net/gallery/258347097/FlyDrive-Car-Rental-App-UIUX-Case-Study" target="_blank" rel="noopener">View case study <i>→</i></a></div></div>
+          <div class="ft"><div class="stat"><b>02</b></div><a class="pill-btn pb-dark" href="https://www.behance.net/gallery/258347097/FlyDrive-Car-Rental-App-UIUX-Case-Study" target="_blank" rel="noopener">View case study <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_fly.jpg" alt="FlyDrive booking flow screens" loading="lazy"></div>
       </article>
 
@@ -477,7 +526,7 @@ details .ans{overflow:hidden}
           <h3>Spaces Contract</h3><div class="sub">Hospitality contractor · KSA</div>
           <p>A contractor with a factory, a portfolio and many services. Hotels needed to understand what they do, and trust them, in minutes.</p>
           <div class="tags"><span>Corporate website</span><span>Services</span><span>Portfolio</span></div>
-          <div class="ft"><div class="stat"><b>03</b></div><a class="pill-btn pb-dark" href="https://spacescontract.com" target="_blank" rel="noopener">Visit website <i>→</i></a></div></div>
+          <div class="ft"><div class="stat"><b>03</b></div><a class="pill-btn pb-dark" href="https://spacescontract.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_spaces.jpg" alt="Spaces Contract website" loading="lazy"></div>
       </article>
 
@@ -486,7 +535,7 @@ details .ans{overflow:hidden}
           <h3>Ship &amp; C.R.E.W</h3><div class="sub">Maritime services · Egypt</div>
           <p>Port operations and crew services that clients mixed up. The structure had to let each client find their service fast.</p>
           <div class="tags"><span>Information architecture</span><span>Responsive</span><span>Handoff</span></div>
-          <div class="ft"><div class="stat"><b>04</b></div><a class="pill-btn pb-dark" href="https://ship-crew.com" target="_blank" rel="noopener">Visit website <i>→</i></a></div></div>
+          <div class="ft"><div class="stat"><b>04</b></div><a class="pill-btn pb-dark" href="https://ship-crew.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_ship.jpg" alt="Ship and C.R.E.W website" loading="lazy"></div>
       </article>
 
@@ -495,7 +544,7 @@ details .ans{overflow:hidden}
           <h3>Mabany Edris</h3><div class="sub">Real estate developer · Egypt</div>
           <p>Buyers wanted to compare projects and ask about units without calling. The site had to do that in Arabic and English.</p>
           <div class="tags"><span>Bilingual</span><span>Project portfolio</span><span>Enquiry forms</span></div>
-          <div class="ft"><div class="stat"><b>05</b></div><a class="pill-btn pb-dark" href="https://mabanyedris.com" target="_blank" rel="noopener">Visit website <i>→</i></a></div></div>
+          <div class="ft"><div class="stat"><b>05</b></div><a class="pill-btn pb-dark" href="https://mabanyedris.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_mab.jpg" alt="Mabany Edris website" loading="lazy"></div>
       </article>
 
@@ -537,7 +586,7 @@ details .ans{overflow:hidden}
     <div class="sec-h"><h2 class="split">My résumé</h2><p>The short version: experience and tools.</p></div>
     <div class="rg">
       <div class="rcard rv"><span class="mono">Mohamed Ashraf</span><h3>Product &amp; UI/UX designer, turning rough ideas into products teams can ship.</h3>
-        <div class="bt"><a class="pill-btn pb-y" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/Mohamed_Ashraf_UI_UX_Designer_CV.pdf" target="_blank" rel="noopener">Download CV <i>→</i></a><a class="u" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/Mohamed_Ashraf_UI_UX_Designer_CV.pdf" target="_blank" rel="noopener">View in browser</a></div>
+        <div class="bt"><a class="pill-btn pb-y" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/Mohamed_Ashraf_UI_UX_Designer_CV.pdf" target="_blank" rel="noopener">Download CV <i aria-hidden="true"></i></a><a class="u" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/Mohamed_Ashraf_UI_UX_Designer_CV.pdf" target="_blank" rel="noopener">View in browser</a></div>
         <span class="mono l">PDF · Alexandria, Egypt</span></div>
       <div class="rlist rv">
         <div class="ri"><span class="mono">Now</span><div><b>UX/UI Designer, Alex Web</b><p>Websites and products for clients across industries.</p></div><span class="mono">Oct 2025 — now</span></div>
@@ -554,14 +603,13 @@ details .ans{overflow:hidden}
 <section class="faq">
   <div class="wrap fg">
     <div><h2 class="split">Questions, answered</h2>
-      <div class="still rv"><span class="av" aria-hidden="true"></span><div><p>Still deciding? Send a few lines about your product and I'll reply with an honest take.</p><a href="mailto:mohamedashrafud@gmail.com">Write to me</a></div></div></div>
+      <div class="still rv"><span class="av" aria-hidden="true"></span><div><p>Have a role in mind? Send me the details and I'll get back to you.</p><a href="mailto:mohamedashrafud@gmail.com">Write to me</a></div></div></div>
     <div class="qa rv">
-      <details open><summary>How do we get started? <i>+</i></summary><div class="ans"><p>Send me a few lines by email or WhatsApp about your product and where you're stuck. We take it from there.</p></div></details>
+      <details open><summary>Are you open to full-time roles? <i>+</i></summary><div class="ans"><p>Yes. I'm looking for a full-time Product or UI/UX design role, remote or on-site. Email or WhatsApp is the fastest way to reach me.</p></div></details>
       <details><summary>How does a project run? <i>+</i></summary><div class="ans"><p>In short sprints. We meet on a fixed day each week, you see the progress, and we decide the next step together.</p></div></details>
       <details><summary>Do you design in Arabic and English? <i>+</i></summary><div class="ans"><p>Yes. I design bilingual products with proper right-to-left layouts, not just mirrored screens.</p></div></details>
       <details><summary>Do you work with teams outside Egypt? <i>+</i></summary><div class="ans"><p>Yes. I work with teams in Egypt and Saudi Arabia, remotely.</p></div></details>
       <details><summary>Do you work with developers? <i>+</i></summary><div class="ans"><p>Closely. I prepare specs, components and a handoff developers can build from, and stay available during the build.</p></div></details>
-      <details><summary>Are you open to full-time roles? <i>+</i></summary><div class="ans"><p>Yes. I'm open to full-time Product and UI/UX roles, and selected freelance projects.</p></div></details>
     </div>
   </div>
 </section>
@@ -569,8 +617,8 @@ details .ans{overflow:hidden}
 <!-- CTA -->
 <section class="cta" id="contact">
   <div class="cg">
-    <div class="cbox rv"><h2 class="split">Your next product starts with <em>one short message.</em></h2>
-      <div class="bt"><a class="pill-btn pb-y" href="mailto:mohamedashrafud@gmail.com">Write to me <i>→</i></a><span class="mono">● Available for work<br>mohamedashrafud@gmail.com</span></div></div>
+    <div class="cbox rv"><h2 class="split">Looking for a product designer? <em>Send me a message.</em></h2>
+      <div class="bt"><a class="pill-btn pb-y" href="mailto:mohamedashrafud@gmail.com">Write to me <i aria-hidden="true"></i></a><span class="mono">● Available for work<br>mohamedashrafud@gmail.com</span></div></div>
     <div class="cme rv"><span class="hand">let's talk ←</span><img src="assets/v2/cta.webp" alt="" loading="lazy"></div>
   </div>
 </section>
@@ -578,12 +626,12 @@ details .ans{overflow:hidden}
 
 <footer>
   <div class="fgrid">
-    <div><span class="mono">Say hello</span><br><a class="mail" href="mailto:mohamedashrafud@gmail.com">mohamedashrafud@gmail.com <i>→</i></a>
-      <div class="fav"><span><span class="dot"></span>Available for work</span><span>Alexandria, Egypt · Working remotely</span></div></div>
+    <div><span class="mono">Say hello</span><br><a class="mail" href="mailto:mohamedashrafud@gmail.com">mohamedashrafud@gmail.com <i aria-hidden="true"></i></a>
+      <div class="fav"><span><span class="dot"></span>Available for work</span><span>Alexandria, Egypt · Open to remote and on-site</span></div></div>
     <div class="fcol"><span class="mono">Site</span><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <div class="fcol"><span class="mono">Follow</span><a href="https://www.linkedin.com/in/mohamed-ashraf-ui/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/mohamedasherf" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/201111801673" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
-  <div class="big" aria-hidden="true">Mohamed</div>
+  <div class="big" aria-hidden="true"><span style="display:inline-block">Mohamed</span></div>
   <div class="fb"><span>© 2026 Mohamed Ashraf. Product &amp; UI/UX design.</span><a href="#top">Back to top ↑</a></div>
 </footer>
 
@@ -621,7 +669,16 @@ details .ans{overflow:hidden}
 
   /* stacked cards scale down as the next one arrives */
   var cards=[].slice.call(document.querySelectorAll('.wc'));
-  function stack(){if(innerWidth<=900){cards.forEach(function(c){c.style.transform='';});return;}
+  var sbox=document.getElementById('stack'),probe=document.createElement('div'),lastW=0;
+  probe.style.cssText='position:fixed;top:0;height:100vh;height:100svh;width:0;visibility:hidden;pointer-events:none';document.body.appendChild(probe);
+  cards.forEach(function(c,i){c.style.setProperty('--i',i);});
+  /* phones: stack only if a whole card fits between the header and the bottom of the smallest viewport */
+  function plan(){if(innerWidth>900){sbox.classList.remove('stk');return;}
+    sbox.classList.remove('stk');var ch=Math.ceil(Math.max.apply(null,cards.map(function(c){return c.offsetHeight;})));
+    if(!rm&&ch+74+9*(cards.length-1)+10<=probe.offsetHeight){sbox.style.setProperty('--ch',ch+'px');sbox.classList.add('stk');}}
+  plan();if(document.fonts)document.fonts.ready.then(function(){plan();tick();});
+  addEventListener('resize',function(){if(innerWidth===lastW)return;lastW=innerWidth;plan();});
+  function stack(){if(innerWidth<=900&&!sbox.classList.contains('stk')){cards.forEach(function(c){c.style.transform='';c.style.filter='';});return;}
     cards.forEach(function(c,i){var nx=cards[i+1];if(!nx){c.style.transform='';return;}
       var a=nx.getBoundingClientRect().top,b=c.getBoundingClientRect().top,h=c.offsetHeight;var p=Math.max(0,Math.min(1,1-(a-b)/h));
       c.style.transform='scale('+(1-p*0.05)+')';c.style.filter='brightness('+(1-p*0.12)+')';});}
@@ -654,8 +711,12 @@ pcs.forEach(function(c,i){c.classList.toggle('act',i===step);
   var hc=document.querySelector('.hcard'),hp=document.querySelector('.hpanel'),top=document.querySelector('.top');
   function fit(){var desk=innerWidth>900;var avail=desk?hc.clientWidth*0.705-36:hc.clientWidth-32;hn.style.fontSize='100px';var w=hn.scrollWidth;var fs=100*avail/w;
     if(desk)fs=Math.min(fs,hc.clientHeight*0.62);hn.style.fontSize=fs+'px';}
-  fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
-  function hdr(){top.classList.toggle('show',innerWidth<=900||scrollY>hc.offsetHeight+12);top.classList.toggle('onhero',scrollY<hc.offsetHeight-60);}
+  /* fit the footer name to the footer width */
+  var bg=document.querySelector('.big'),bs=bg.firstElementChild;
+  function fitBig(){bg.style.fontSize='100px';bg.style.fontSize=Math.min(330,100*bg.clientWidth*0.985/bs.offsetWidth)+'px';}
+  function fits(){fit();fitBig();}
+  fits();addEventListener('resize',fits);if(document.fonts)document.fonts.ready.then(fits);
+  function hdr(){top.classList.toggle('show',innerWidth<=900||scrollY>hc.offsetHeight+12);top.classList.toggle('bar',innerWidth>900||scrollY>30);top.classList.toggle('onhero',scrollY<hc.offsetHeight-60);}
   addEventListener('scroll',hdr,{passive:true});hdr();
   /* faq: animated, one open at a time */
   var dets=[].slice.call(document.querySelectorAll('.qa details'));
