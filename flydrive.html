@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlyDrive case study · Mohamed Ashraf</title>
+<meta name="description" content="FlyDrive, a concept redesign of a car rental booking flow. UX audit, user flow and mobile UI by Mohamed Ashraf.">
+<meta name="theme-color" content="#0C3B40">
+<link rel="icon" type="image/png" href="assets/v2/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FlyDrive: ask for the date before the car">
+<meta property="og:description" content="FlyDrive, a concept redesign of a car rental booking flow. UX audit, user flow and mobile UI by Mohamed Ashraf.">
+<meta property="og:image" content="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/v2/p_fly.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4F1EA;--ink:#111;--ink-2:#57534C;--ink-3:#6A655D;--line:rgba(17,17,17,.14);--y:#983C1F;--y-soft:#F1DDD5;--dark:#121212;--teal:#0C3B40;--tl:#17998A;--tl-soft:#DCEBE6;
+--display:"Schibsted Grotesk","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--r:22px;color-scheme:light;
+--arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h14M11 4l6 6-6 6'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,62px)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--ink-3)}
+.lead{color:var(--ink-2);font-size:clamp(16px,1.35vw,18px);max-width:58ch;margin-top:20px}
+section{padding:clamp(64px,9vw,120px) 0}
+.pill{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:6px 6px 6px 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;transition:background .25s}
+.pill i{width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center;transition:transform .3s,background .25s}
+.pill i::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
+.pill:hover{background:var(--y)}.pill:hover i{transform:rotate(-45deg);background:var(--ink)}
+.u{font-weight:600;text-underline-offset:5px;display:inline-flex;min-height:44px;align-items:center}.u:hover{color:var(--y)}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none}
+.back::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat;transform:scaleX(-1);transition:transform .25s}
+.back:hover::before{transform:scaleX(-1) translateX(4px)}
+/* phone */
+.ph{position:relative;border-radius:34px;background:#0d0f10;padding:8px;box-shadow:0 30px 50px -30px rgba(12,40,44,.55)}
+.ph>div{border-radius:27px;overflow:hidden;aspect-ratio:390/810;background:#fff}
+.ph img{width:100%}
+.ph.sc>div{overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none}.ph.sc>div::-webkit-scrollbar{display:none}
+/* hero */
+.hero{padding:clamp(48px,6vw,84px) 0 0}
+.hero h1{font-size:clamp(44px,8vw,112px);letter-spacing:-.055em;line-height:.93;max-width:11ch}
+.hero .kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:26px;font-weight:600}
+.tag{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--tl-soft);color:#0E5A52}
+.hsplit{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--ink);margin-top:48px;padding-top:18px}
+.meta dt{font-size:13px;color:var(--ink-3)}.meta dd{font-weight:600;font-size:15px;margin-top:3px;line-height:1.4}
+.stage{margin:48px 12px 0;border-radius:26px;background:var(--teal);overflow:hidden;position:relative;height:clamp(420px,48vw,680px)}
+.stage .row{position:absolute;left:50%;top:clamp(40px,6vw,90px);transform:translateX(-50%);display:flex;gap:clamp(14px,2.6vw,38px)}
+.stage .ph{width:clamp(200px,23vw,310px);flex:none;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.stage .ph:nth-child(1),.stage .ph:nth-child(3){margin-top:clamp(40px,6vw,86px)}
+/* audit */
+.audit{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px}
+.audit figure{margin:0}
+.audit .shot{border-radius:18px;overflow:hidden;aspect-ratio:390/620;border:1px solid var(--line);background:#fff}
+.audit .shot img{width:100%;filter:saturate(.75)}
+.audit h3{font-size:22px;letter-spacing:-.03em;margin:22px 0 10px}
+.audit li{padding:10px 0;border-top:1px solid var(--line);color:var(--ink-2);font-size:15px;line-height:1.5}
+/* flow */
+.flow{background:#fff;border-block:1px solid var(--line)}
+.steps{margin-top:48px;display:grid;gap:34px}
+.steps .lab{font-weight:600;margin-bottom:12px;display:block}
+.steps ol{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.steps li{position:relative;border-radius:14px;padding:16px;min-height:112px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.steps li b{font-family:var(--display);font-size:18px;letter-spacing:-.02em;line-height:1.15}
+.steps li span{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.steps .bad{background:var(--y-soft)}.steps .bad span{color:#7A2F17;font-weight:500}
+.steps .new li{background:var(--tl-soft)}.steps .new .hot{background:var(--tl);background:#0F766B;color:#fff}.steps .new .hot span{color:#fff}
+.steps .new{grid-template-columns:2fr 1fr 1fr 1fr}
+/* decisions */
+.dec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center;padding:clamp(44px,6vw,80px) 0;border-top:1px solid var(--line)}
+.dec:first-of-type{margin-top:56px}
+.dec h3{font-size:clamp(28px,3vw,42px);line-height:1.04}
+.dec p{color:var(--ink-2);margin-top:18px;max-width:46ch}
+.dec .why{color:var(--ink);font-weight:500}
+.ba{display:grid;grid-template-columns:1fr 1.18fr;gap:24px;align-items:end}
+.ba figcaption{font-weight:600;font-size:14px;margin-bottom:12px}
+.ba figure{margin:0}.ba .old{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:390/760;background:#fff}
+.ba .old img{width:100%;filter:saturate(.75)}
+.crops{display:grid;gap:16px}
+.crop{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);position:relative}
+.crop img{width:100%;position:absolute;left:0}
+.crop figcaption{position:absolute;left:12px;bottom:10px;background:var(--ink);color:#fff;border-radius:99px;font-size:13px;padding:3px 11px;margin:0;font-weight:500}
+/* screens */
+.scr{background:var(--teal);color:#fff;margin:0 12px;border-radius:26px;overflow:hidden}
+.scr .lead{color:rgba(255,255,255,.8)}
+.rail{display:flex;gap:26px;overflow-x:auto;padding:48px max(24px,calc((100% - 1192px)/2)) 24px;scroll-snap-type:x proximity;scrollbar-color:rgba(255,255,255,.4) transparent}
+.rail figure{margin:0;flex:0 0 min(270px,72vw);scroll-snap-align:center}
+.rail figcaption{margin-top:18px;font-weight:600;font-size:15px}.rail small{display:block;font-weight:400;font-size:14px;color:rgba(255,255,255,.76);line-height:1.45}
+/* next */
+.nx{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,90px)}
+.nx li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.nx li b{font-weight:600}.nx li span{color:var(--ink-2)}
+footer{background:var(--dark);color:#fff;margin:0 12px 12px;border-radius:26px;padding:clamp(40px,6vw,76px) clamp(24px,5vw,64px)}
+footer .in{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+footer .pill{background:var(--y)}footer .pill i{background:#fff}footer .pill i::before{background:var(--y)}footer .pill:hover{background:#fff;color:var(--ink)}footer .pill:hover i{background:var(--y)}footer .pill:hover i::before{background:#fff}
+footer .u:hover{color:#E58A66}
+footer .act{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding-inline:20px}.hsplit,.dec,.nx{grid-template-columns:1fr}.hsplit{gap:24px}
+ .meta{grid-template-columns:1fr 1fr}
+ .stage{height:470px}.stage .ph:nth-child(1),.stage .ph:nth-child(3){margin-top:56px}
+ .audit{grid-template-columns:1fr;gap:52px}.audit .shot{aspect-ratio:390/440}
+ .steps ol,.steps .new{grid-template-columns:1fr}.steps li{min-height:0;flex-direction:row;align-items:baseline;gap:16px}.steps li b{flex:0 0 40%}.steps li span{flex:1}
+ .ba{gap:14px}.ph{border-radius:26px;padding:6px}.ph>div{border-radius:20px}
+}
+@media (max-width:520px){.nx li{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* site header, same as the home page */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 22px) 32px 0;pointer-events:none;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.03em;text-decoration:none;padding:4px 16px 4px 4px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.brand span{width:34px;height:34px;border-radius:50%;background:var(--y) url('assets/v2/av.jpg') center/cover;box-shadow:0 0 0 2px #fff}
+.navw{display:flex;gap:10px;align-items:center}
+.nav{display:flex;gap:2px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:4px;border-radius:999px;box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.nav a{font-size:13.5px;font-weight:500;padding:8px 15px;border-radius:999px;text-decoration:none;color:var(--ink-2);transition:background .2s,color .2s}
+.nav a:hover{background:rgba(17,17,17,.06);color:var(--ink)}.nav a.on{background:var(--ink);color:#fff}
+.menu-b{display:none;border:0;font:600 14px var(--body);color:var(--ink);cursor:pointer;background:#fff;border-radius:999px;min-height:44px;padding:12px 18px;box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.navw .pill{min-height:42px;font-size:14px;padding:5px 5px 5px 18px}.navw .pill i{width:30px;height:30px}
+.hero{padding-top:clamp(112px,10vw,140px)}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.back{margin-right:6px}
+.nextp{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer .fl{display:flex;gap:8px 26px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px}
+footer .fl a{color:rgba(255,255,255,.85);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}footer .fl a:hover{color:#E58A66}
+@media (max-width:900px){
+ .top{padding-inline:16px}.brand{min-height:44px}.menu-b{display:inline-block}.navw .pill{display:none}
+ .nav{display:none;position:absolute;top:72px;right:16px;flex-direction:column;padding:8px;border-radius:18px;min-width:200px;background:#fff}
+ .nav.open{display:flex}.nav a{padding:12px 16px;font-size:15px}
+}
+
+img{height:auto}
+.scr{margin-bottom:12px}
+.phs{align-items:start}
+/* ---------- motion: same feel as the home page. Only on when JS runs and motion is allowed ---------- */
+.mo .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .04em .16em 0;margin:-.04em -.04em -.16em 0}
+.mo .wd{display:inline-block;translate:0 115%}
+.mo .in .wd{translate:none;transition:translate .8s calc(var(--d)*45ms) cubic-bezier(.2,.8,.2,1)}
+.mo .rv{opacity:0;translate:0 26px}
+.mo .rv.in{opacity:1;translate:none;transition:opacity .7s ease,translate .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.mo .rise{opacity:0;translate:0 60px;scale:.97}
+.mo .rise.in{opacity:1;translate:none;scale:none;transition:opacity .8s ease,translate 1s cubic-bezier(.2,.8,.2,1),scale 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.35s + var(--i,0)*130ms)}
+@property --p{syntax:'<percentage>';inherits:true;initial-value:50%}
+.mo .cmp.hint{animation:hint 1.8s .3s cubic-bezier(.45,0,.3,1)}
+@keyframes hint{0%,100%{--p:50%}35%{--p:72%}70%{--p:36%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><span aria-hidden="true"></span>Mohamed</a>
+  <div class="navw">
+    <nav class="nav" id="nav" aria-label="Main"><a class="on" href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+    <button class="menu-b" id="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="pill" href="mailto:mohamedashrafud@gmail.com">Hire me <i aria-hidden="true"></i></a>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="crumb"><a class="back" href="index.html#work">All work</a><b>FlyDrive</b><span class="tag">Concept redesign</span></p>
+    <div class="hsplit">
+      <h1>Ask for the date before the car.</h1>
+      <p class="lead">A design challenge: rework the booking flow of an existing car rental app in Saudi Arabia, where the brief reported people dropping off before they finished a booking.</p>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>UX audit, user flow, wireframes, UI</dd></div>
+      <div><dt>Platform</dt><dd>Mobile app</dd></div>
+      <div><dt>Year</dt><dd>2024</dd></div>
+      <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
+    </dl>
+  </div>
+  <div class="stage" aria-hidden="true"><div class="row">
+    <div class="ph"><div><img src="assets/v2/fly_a_date.webp" width="780" height="1766" alt=""></div></div>
+    <div class="ph"><div><img src="assets/v2/fly_a_home.webp" width="780" height="1702" alt=""></div></div>
+    <div class="ph"><div><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt=""></div></div>
+  </div></div>
+</section>
+
+<section><div class="wrap">
+  <h2>What was in the way</h2>
+  <p class="lead">I went through the original app screen by screen, as someone trying to rent a car for a few days, and wrote down every point where I had to stop and think.</p>
+  <div class="audit">
+    <figure><div class="shot"><img src="assets/v2/fly_b_home.webp" width="586" height="1310" alt="Original home screen with a welcome banner and three rental service tiles" loading="lazy"></div>
+      <h3>Home</h3><ul><li>The first thing you see is a welcome message, not the booking.</li><li>There is nowhere to say when or where you need the car.</li></ul></figure>
+    <figure><div class="shot"><img src="assets/v2/fly_b_list.webp" width="676" height="1425" alt="Original car list, grouped by rental company" loading="lazy"></div>
+      <h3>Car list</h3><ul><li>Cars are grouped by rental company, so comparing two cars means scrolling between companies.</li><li>You cannot search for a model.</li></ul></figure>
+    <figure><div class="shot"><img src="assets/v2/fly_b_car.webp" width="733" height="1640" alt="Original single car screen with price and book button" loading="lazy"></div>
+      <h3>Car details</h3><ul><li>A clear page, but the dates only come up after it.</li><li>It is not clear how to change a service from here.</li></ul></figure>
+  </div>
+</div></section>
+
+<section class="flow"><div class="wrap">
+  <h2>One step was in the wrong place</h2>
+  <p class="lead">I mapped the journey from opening the app to paying. The mood dropped most at the date: people chose a car first, and only then told the app when they needed it.</p>
+  <div class="steps">
+    <div><span class="lab">Before</span><ol>
+      <li><b>Service</b><span>Clear, no friction</span></li>
+      <li><b>Car</b><span>Many options, no search</span></li>
+      <li class="bad"><b>Date</b><span>Too late in the flow</span></li>
+      <li><b>Review</b><span>A lot to read</span></li>
+      <li><b>Payment</b><span>Feels far away by now</span></li></ol></div>
+    <div><span class="lab">After</span><ol class="new">
+      <li class="hot"><b>Service, place and date</b><span>Asked together, on the home screen</span></li>
+      <li><b>Car</b><span>Searchable list</span></li>
+      <li><b>Details</b><span>Services in one place</span></li>
+      <li><b>Review and pay</b><span>One screen, editable</span></li></ol></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Four decisions</h2>
+  <div class="dec"><div>
+      <h3>Start with where and when</h3>
+      <p>The home screen now opens with the booking itself: rental type, location, dates, delivery or pickup. The welcome message shares its space with offers instead of taking its own.</p>
+      <p class="why">Every car people see next is shown for the trip they actually have in mind.</p></div>
+    <div class="ba"><figure><figcaption>Before</figcaption><div class="old"><img src="assets/v2/fly_b_home.webp" width="586" height="1310" alt="Original home screen" loading="lazy"></div></figure>
+      <figure><figcaption>After</figcaption><div class="ph"><div><img src="assets/v2/fly_a_home.webp" width="780" height="1702" alt="New home screen with rental type, location, dates and delivery option" loading="lazy"></div></div></figure></div></div>
+  <div class="dec"><div>
+      <h3>Lead with the car, not the company</h3>
+      <p>People look for a type of car. Each card now shows the car large, with seats, gearbox and daily distance on top, and the total for the trip next to the daily price. The rental company moves to a small line below.</p>
+      <p class="why">I gave up seeing many cars at once in exchange for being able to compare them properly.</p></div>
+    <div class="ba"><figure><figcaption>Before</figcaption><div class="old"><img src="assets/v2/fly_b_list.webp" width="676" height="1425" alt="Original list grouped by company" loading="lazy"></div></figure>
+      <figure><figcaption>After</figcaption><div class="ph"><div><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt="New car list with large car cards, search and filters" loading="lazy"></div></div></figure></div></div>
+  <div class="dec"><div>
+      <h3>Search first, filter second</h3>
+      <p>The original filter was hard to use and there was no search at all. A search field now takes a model or a company name, and the most used options sit under it as chips you can switch off with one tap.</p></div>
+    <div class="crops"><figure class="crop" style="margin:0;aspect-ratio:390/122"><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt="Search field and filter chips on the car list" style="top:-106%"></figure></div></div>
+  <div class="dec"><div>
+      <h3>Let people change their mind</h3>
+      <p>The brief said people struggled to change a booking. The place and dates now stay at the top of the list and the car page, and every block in the review has its own edit button.</p>
+      <p class="why">Going back should never cost people the choices they already made.</p></div>
+    <div class="crops">
+      <figure class="crop" style="margin:0;aspect-ratio:390/96"><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt="Editable trip summary on the car list" style="top:-46%"></figure>
+      <figure class="crop" style="margin:0;aspect-ratio:390/186"><img src="assets/v2/fly_a_rev.webp" width="780" height="3322" alt="Editable booking details on the review screen" style="top:-208%"></figure></div></div>
+</div></section>
+
+<section class="scr"><div class="wrap"><h2>The full booking</h2><p class="lead">Five screens from opening the app to paying. The longer ones scroll inside the phone.</p></div>
+  <div class="rail" tabindex="0" role="region" aria-label="Final screens">
+    <figure><div class="ph"><div><img src="assets/v2/fly_a_home.webp" width="780" height="1702" alt="Home" loading="lazy"></div></div><figcaption>Home<small>Where, when and how</small></figcaption></figure>
+    <figure><div class="ph"><div><img src="assets/v2/fly_a_date.webp" width="780" height="1766" alt="Select date" loading="lazy"></div></div><figcaption>Dates<small>Pick-up and return on one calendar</small></figcaption></figure>
+    <figure><div class="ph"><div><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt="Car list" loading="lazy"></div></div><figcaption>Cars<small>Search, chips and trip total</small></figcaption></figure>
+    <figure><div class="ph sc"><div tabindex="0"><img src="assets/v2/fly_a_car.webp" width="780" height="2552" alt="Car details with return options and additional services" loading="lazy"></div></div><figcaption>Details<small>Return option and services</small></figcaption></figure>
+    <figure><div class="ph sc"><div tabindex="0"><img src="assets/v2/fly_a_rev.webp" width="780" height="3322" alt="Review and payment with price breakdown and conditions" loading="lazy"></div></div><figcaption>Review and pay<small>Price breakdown, edit anything</small></figcaption></figure>
+  </div>
+</section>
+
+<section><div class="wrap nx">
+  <div><h2>What I would test next</h2><p class="lead">This was a concept, so it never reached real users and I have no usage numbers to show. The next step was to put the prototype in front of people who rent cars and check these three things.</p></div>
+  <ul>
+    <li><b>Is the new order faster?</b><span>Time and number of taps to a finished booking, old flow against new.</span></li>
+    <li><b>Do people find the right car?</b><span>Ask for a specific model and see whether they search, filter or scroll.</span></li>
+    <li><b>Can they change a date?</b><span>Ask for a change at the review step and see whether they use edit or go back.</span></li>
+  </ul>
+</div></section>
+</main>
+<footer>
+  <div class="in"><h2>Next project:<br>Nuqtah</h2><div class="act"><a class="pill" href="nuqtah.html">View case study <i aria-hidden="true"></i></a><a class="u" href="https://www.behance.net/gallery/258347097/FlyDrive-Car-Rental-App-UIUX-Case-Study" target="_blank" rel="noopener">FlyDrive on Behance</a></div></div>
+  <div class="fl"><a href="index.html">Home</a><a href="index.html#work">All work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="mailto:mohamedashrafud@gmail.com">mohamedashrafud@gmail.com</a></div>
+</footer>
+<script>
+(function(){var b=document.getElementById('menub'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});
+var c=document.getElementById('cmp');if(c)c.querySelector('input').addEventListener('input',function(){c.style.setProperty('--p',this.value+'%');});})();
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var d=document,all=function(q){return [].slice.call(d.querySelectorAll(q));};d.documentElement.classList.add('mo');
+/* headings: words slide up one after the other */
+all('main h1,main h2,footer h2').forEach(function(h){var i=0;[].slice.call(h.childNodes).forEach(function(c){if(c.nodeType!==3)return;var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(d.createTextNode(w));return;}var a=d.createElement('span'),b=d.createElement('span');a.className='wm';b.className='wd';b.style.setProperty('--d',i++);b.textContent=w;a.appendChild(b);f.appendChild(a);});c.replaceWith(f);});h.dataset.mo='h';});
+/* blocks fade up; siblings follow each other */
+all('.crumb,main .lead,.meta>div,.audit figure,.steps li,.trip li,.dec>div,.nx li,.nums>div,.rail,.cmp').forEach(function(e){e.classList.add('rv');var k=e.parentNode.matches('.meta,.audit,.steps ol,.trip,.nx ul,.nums,.dec')?[].indexOf.call(e.parentNode.children,e):0;e.style.setProperty('--i',k);});
+all('.cover,.stage .ph').forEach(function(e,i){e.classList.add('rise');e.style.setProperty('--i',i);});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;x.target.classList.add('in');io.unobserve(x.target);});},{rootMargin:'0px 0px -8% 0px'});
+/* the hero plays on load, the rest when it scrolls into view */
+all('.rv,.rise,[data-mo]').forEach(function(e){if(e.closest('.hero'))requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add('in');});});else io.observe(e);});
+/* the compare slider moves once to show it can be dragged */
+var c=d.getElementById('cmp');if(c){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){c.classList.add('hint');o.disconnect();}},{threshold:.6});o.observe(c);c.addEventListener('pointerdown',function(){c.classList.remove('hint');});c.querySelector('input').addEventListener('input',function(){c.classList.remove('hint');});}
+})();
+</script>
+</body>
+</html>

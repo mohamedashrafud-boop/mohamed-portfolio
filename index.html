@@ -508,16 +508,16 @@ details .ans{overflow:hidden}
           <h3>Nuqtah</h3><div class="sub">Web3 loyalty platform · KSA</div>
           <p>A customer-engagement platform with an NFT marketplace, built for people who had never used Web3. The job was to make it feel familiar.</p>
           <div class="tags"><span>Design system</span><span>Website</span><span>Dashboard</span><span>Wallet</span></div>
-          <div class="ft"><div class="stat"><b>01</b></div><a class="pill-btn pb-dark" href="https://www.behance.net/gallery/257266191/Nuqtah-Web3-Customer-Website-Design-System" target="_blank" rel="noopener">View case study <i aria-hidden="true"></i></a></div></div>
+          <div class="ft"><div class="stat"><b>01</b></div><a class="pill-btn pb-dark" href="nuqtah.html">View case study <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_nuq.jpg" alt="Nuqtah website and wallet screens" loading="lazy"></div>
       </article>
 
       <article class="wc dark">
         <div class="tx"><div class="meta"><span class="mono">02 / 05</span><span class="mono">UX · Mobile UI</span></div>
           <h3>FlyDrive</h3><div class="sub">Car rental app · KSA</div>
-          <p>Renters were leaving before they finished a booking. I traced where and why, then rebuilt the flow around what they need to decide.</p>
+          <p>A concept redesign of a rental booking flow. The app asked for the date after the car, so I moved place and time to the first screen.</p>
           <div class="tags"><span>UX audit</span><span>User flows</span><span>Mobile app</span><span>UI</span></div>
-          <div class="ft"><div class="stat"><b>02</b></div><a class="pill-btn pb-dark" href="https://www.behance.net/gallery/258347097/FlyDrive-Car-Rental-App-UIUX-Case-Study" target="_blank" rel="noopener">View case study <i aria-hidden="true"></i></a></div></div>
+          <div class="ft"><div class="stat"><b>02</b></div><a class="pill-btn pb-dark" href="flydrive.html">View case study <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_fly.jpg" alt="FlyDrive booking flow screens" loading="lazy"></div>
       </article>
 
@@ -640,8 +640,12 @@ details .ans{overflow:hidden}
 (function(){
   try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
   function top(){var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,0);h.style.scrollBehavior=b;}
+  var want=location.hash.slice(1),nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(nav&&nav.type==='reload')want='';
   if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
-  top();addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();setTimeout(top,0);});
+  top();addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();setTimeout(function(){top();
+    /* coming back from a case study page: go to the asked section */
+    var t=want&&document.getElementById(want);if(t){var h=document.documentElement;h.style.scrollBehavior='auto';t.scrollIntoView();h.style.scrollBehavior='';}},0);});
   /* in-page links scroll without adding #section to the address */
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
     var t=id==='top'||!id?document.body:document.getElementById(id);if(!t)return;e.preventDefault();
