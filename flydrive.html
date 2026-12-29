@@ -96,7 +96,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 .nx li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
 .nx li b{font-weight:600}.nx li span{color:var(--ink-2)}
 footer{background:var(--dark);color:#fff;margin:0 12px 12px;border-radius:26px;padding:clamp(40px,6vw,76px) clamp(24px,5vw,64px)}
-footer .in{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+footer .fin{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 footer .pill{background:var(--y)}footer .pill i{background:#fff}footer .pill i::before{background:var(--y)}footer .pill:hover{background:#fff;color:var(--ink)}footer .pill:hover i{background:var(--y)}footer .pill:hover i::before{background:#fff}
 footer .u:hover{color:#E58A66}
 footer .act{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
@@ -172,6 +172,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .rbtn button:focus-visible{outline-color:#fff}
 @media (max-width:900px){.hero{padding-top:78px}.cover{height:auto;aspect-ratio:4/3}.stage{height:400px}.stage .ph:nth-child(1),.stage .ph:nth-child(3){margin-top:46px}.rail{padding-inline:calc(50% - min(135px,36vw))}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.cover img{height:100%;translate:none}}
+
+/* ---------- copy email ---------- */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translate(-50%,24px);z-index:90;background:#111;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:12px 20px;font:600 14px/1.3 Inter,system-ui,sans-serif;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.copy{font:600 14.5px/1 Inter,system-ui,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;transition:background .25s,color .25s,scale .25s}.copy:hover{background:#fff;color:#111}.copy:active{scale:.95}
+.cover{margin:0 12px;border-radius:26px;overflow:hidden}.cover img{width:100%}main{padding-bottom:12px}main>.scr:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -286,10 +292,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 </div></section>
 </main>
 <footer>
-  <div class="in"><h2>Next project:<br>Nuqtah</h2><div class="act"><a class="pill" href="nuqtah.html">View case study <i aria-hidden="true"></i></a><a class="u" href="https://www.behance.net/gallery/258347097/FlyDrive-Car-Rental-App-UIUX-Case-Study" target="_blank" rel="noopener">FlyDrive on Behance</a></div></div>
-  <div class="fl"><a href="index.html">Home</a><a href="index.html#work">All work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="mailto:mohamedashrafud@gmail.com">mohamedashrafud@gmail.com</a></div>
+  <div class="fin"><h2>Next project:<br>Saad</h2><div class="act"><a class="pill" href="saad.html">View case study <i aria-hidden="true"></i></a><a class="u" href="https://www.behance.net/gallery/258347097/FlyDrive-Car-Rental-App-UIUX-Case-Study" target="_blank" rel="noopener">FlyDrive on Behance</a></div></div>
+  <div class="fl"><a href="index.html">Home</a><a href="index.html#work">All work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><button type="button" class="copy">Copy email</button></div>
 </footer>
 <script>
+/* email: copy button, and a copy on every mail link in case no mail app opens */
+(function(){var M='mohamedashrafud@gmail.com',t;function say(x){if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=x;t.classList.add('on');clearTimeout(say.k);say.k=setTimeout(function(){t.classList.remove('on');},2600);}
+document.addEventListener('click',function(e){var a=e.target.closest('.copy,a[href^="mailto:"]');if(!a)return;if(!navigator.clipboard){say(M);return;}navigator.clipboard.writeText(M).then(function(){say('Email copied: '+M);},function(){say(M);});});})();
 /* picture grows from the card, and back. The cover joins only while it is on screen */
 addEventListener('pageswap',function(e){var c=document.querySelector('.cover,.stage');if(!c)return;var r=c.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80||!e.activation||!/index\.html|\/$/.test(e.activation.entry.url.split(/[?#]/)[0]))c.style.viewTransitionName='none';});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="index.html"]');if(a&&!a.classList.contains('back'))try{sessionStorage.removeItem('case');}catch(x){}else{var n=e.target.closest('a[href$=".html"]');if(n&&/^[a-z-]+\.html$/.test(n.getAttribute('href'))&&!a)try{sessionStorage.setItem('case',n.getAttribute('href'));}catch(x){}}});
@@ -317,7 +326,7 @@ var d=document,all=function(q){return [].slice.call(d.querySelectorAll(q));};d.d
 /* headings: words slide up one after the other */
 all('main h1,main h2,footer h2').forEach(function(h){var i=0;[].slice.call(h.childNodes).forEach(function(c){if(c.nodeType!==3)return;var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(d.createTextNode(w));return;}var a=d.createElement('span'),b=d.createElement('span');a.className='wm';b.className='wd';b.style.setProperty('--d',i++);b.textContent=w;a.appendChild(b);f.appendChild(a);});c.replaceWith(f);});h.dataset.mo='h';});
 /* blocks fade up; siblings follow each other */
-all('.crumb,main .lead,.meta>div,.audit figure,.steps li,.trip li,.dec>div,.nx li,.nums>div,.cmp').forEach(function(e){e.classList.add('rv');var k=e.parentNode.matches('.meta,.audit,.steps ol,.trip,.nx ul,.nums,.dec')?[].indexOf.call(e.parentNode.children,e):0;e.style.setProperty('--i',k);});
+all('.crumb,main .lead,.meta>div,.audit figure,.steps li,.trip li,.dec>div,.ch>div,.lanes,.lanes li,.rec,.nx li,.nums>div,.cmp').forEach(function(e){e.classList.add('rv');var k=e.parentNode.matches('.meta,.audit,.steps ol,.trip,.nx ul,.nums,.dec,.ch,.lanes')?[].indexOf.call(e.parentNode.children,e):0;e.style.setProperty('--i',k);});
 all('.cover,.stage .ph').forEach(function(e,i){e.classList.add('rise');e.style.setProperty('--i',i);});
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;x.target.classList.add('in');io.unobserve(x.target);});},{rootMargin:'0px 0px -8% 0px'});
 /* the hero plays on load, the rest when it scrolls into view */

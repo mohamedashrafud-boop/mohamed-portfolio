@@ -453,6 +453,16 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .dots i{width:4px;height:16px;border-radius:4px;background:rgba(17,17,17,.2);transition:height .35s cubic-bezier(.2,.8,.2,1),background-color .35s}
 .dots i.past{background:rgba(152,60,31,.5)}.dots i.now{height:34px;background:var(--y)}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.wc .im img,.abg .pic img{height:100%;translate:none}}
+
+/* ---------- copy email ---------- */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translate(-50%,24px);z-index:90;background:#111;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:12px 20px;font:600 14px/1.3 Inter,system-ui,sans-serif;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.copy{font:600 14.5px/1 Inter,system-ui,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;transition:background .25s,color .25s,scale .25s}.copy:hover{background:#fff;color:#111}.copy:active{scale:.95}
+.cbox .em{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.fmail{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){.cbox .em{align-items:flex-start}}
+/* card height follows its width, so the whole cover shows */
+@media (min-width:901px){.wc{height:min(570px,max(400px,40.3vw - 9px),100vh - 120px)}}
+@media (min-width:901px) and (max-width:1240px){.wc .tx{padding:24px 26px}.wc h3{font-size:44px}.wc .sub{margin:8px 0 12px}.wc p{font-size:14.5px;line-height:1.5}.wc .tags{margin-top:12px;max-height:30px;overflow:hidden}.wc .ft{padding-top:16px}}
 </style>
 
 </head>
@@ -518,51 +528,60 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <!-- WORK -->
 <section class="work" id="work">
   <div class="wrap">
-    <div class="sec-h"><h2 class="split">Selected work<sup>(05)</sup> <span class="wnote">each one began on paper ✎</span></h2><p>Five products, five different problems. Here is what each one needed and what I did.<br><a href="https://www.behance.net/mohamedasherf" target="_blank" rel="noopener">All projects on Behance ↗</a></p></div>
+    <div class="sec-h"><h2 class="split">Selected work<sup>(06)</sup> <span class="wnote">each one began on paper ✎</span></h2><p>Six products, six different problems. Here is what each one needed and what I did.<br><a href="https://www.behance.net/mohamedasherf" target="_blank" rel="noopener">All projects on Behance ↗</a></p></div>
     <div class="stack" id="stack">
 
+      <article class="wc dark">
+        <div class="tx"><div class="meta"><span class="mono">01 / 06</span><span class="mono">Product design</span></div>
+          <h3>Saad</h3><div class="sub">Interior design platform · KSA</div>
+          <p>Every update, contract and payment needed a phone call. I designed one place where clients follow their project and the team runs it.</p>
+          <div class="tags"><span>Dashboards</span><span>Design system</span><span>Built with AI</span><span>Arabic RTL</span></div>
+          <div class="ft"><div class="stat"><b>01</b></div><a class="pill-btn pb-dark" href="saad.html">View case study <i aria-hidden="true"></i></a></div></div>
+        <div class="im"><img src="assets/v2/p_saad.jpg" alt="Saad website, team dashboard and client phone view"></div>
+      </article>
+
       <article class="wc">
-        <div class="tx"><div class="meta"><span class="mono">01 / 05</span><span class="mono">Product design</span></div>
+        <div class="tx"><div class="meta"><span class="mono">02 / 06</span><span class="mono">Product design</span></div>
           <h3>Nuqtah</h3><div class="sub">Web3 loyalty platform · KSA</div>
           <p>A customer-engagement platform with an NFT marketplace, built for people who had never used Web3. The job was to make it feel familiar.</p>
           <div class="tags"><span>Design system</span><span>Website</span><span>Dashboard</span><span>Wallet</span></div>
-          <div class="ft"><div class="stat"><b>01</b></div><a class="pill-btn pb-dark" href="nuqtah.html">View case study <i aria-hidden="true"></i></a></div></div>
+          <div class="ft"><div class="stat"><b>02</b></div><a class="pill-btn pb-dark" href="nuqtah.html">View case study <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_nuq.jpg" alt="Nuqtah website and wallet screens" loading="lazy"></div>
       </article>
 
       <article class="wc dark">
-        <div class="tx"><div class="meta"><span class="mono">02 / 05</span><span class="mono">UX · Mobile UI</span></div>
+        <div class="tx"><div class="meta"><span class="mono">03 / 06</span><span class="mono">UX · Mobile UI</span></div>
           <h3>FlyDrive</h3><div class="sub">Car rental app · KSA</div>
           <p>A concept redesign of a rental booking flow. The app asked for the date after the car, so I moved place and time to the first screen.</p>
           <div class="tags"><span>UX audit</span><span>User flows</span><span>Mobile app</span><span>UI</span></div>
-          <div class="ft"><div class="stat"><b>02</b></div><a class="pill-btn pb-dark" href="flydrive.html">View case study <i aria-hidden="true"></i></a></div></div>
+          <div class="ft"><div class="stat"><b>03</b></div><a class="pill-btn pb-dark" href="flydrive.html">View case study <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_fly.jpg" alt="FlyDrive booking flow screens" loading="lazy"></div>
       </article>
 
       <article class="wc">
-        <div class="tx"><div class="meta"><span class="mono">03 / 05</span><span class="mono">Web design</span></div>
+        <div class="tx"><div class="meta"><span class="mono">04 / 06</span><span class="mono">Web design</span></div>
           <h3>Spaces Contract</h3><div class="sub">Hospitality contractor · KSA</div>
           <p>A contractor with a factory, a portfolio and many services. Hotels needed to understand what they do, and trust them, in minutes.</p>
           <div class="tags"><span>Corporate website</span><span>Services</span><span>Portfolio</span></div>
-          <div class="ft"><div class="stat"><b>03</b></div><a class="pill-btn pb-dark" href="https://spacescontract.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
+          <div class="ft"><div class="stat"><b>04</b></div><a class="pill-btn pb-dark" href="https://spacescontract.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_spaces.jpg" alt="Spaces Contract website" loading="lazy"></div>
       </article>
 
       <article class="wc beige">
-        <div class="tx"><div class="meta"><span class="mono">04 / 05</span><span class="mono">Web design · IA</span></div>
+        <div class="tx"><div class="meta"><span class="mono">05 / 06</span><span class="mono">Web design · IA</span></div>
           <h3>Ship &amp; C.R.E.W</h3><div class="sub">Maritime services · Egypt</div>
           <p>Port operations and crew services that clients mixed up. The structure had to let each client find their service fast.</p>
           <div class="tags"><span>Information architecture</span><span>Responsive</span><span>Handoff</span></div>
-          <div class="ft"><div class="stat"><b>04</b></div><a class="pill-btn pb-dark" href="https://ship-crew.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
+          <div class="ft"><div class="stat"><b>05</b></div><a class="pill-btn pb-dark" href="https://ship-crew.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_ship.jpg" alt="Ship and C.R.E.W website" loading="lazy"></div>
       </article>
 
       <article class="wc">
-        <div class="tx"><div class="meta"><span class="mono">05 / 05</span><span class="mono">Web design</span></div>
+        <div class="tx"><div class="meta"><span class="mono">06 / 06</span><span class="mono">Web design</span></div>
           <h3>Mabany Edris</h3><div class="sub">Real estate developer · Egypt</div>
           <p>Buyers wanted to compare projects and ask about units without calling. The site had to do that in Arabic and English.</p>
           <div class="tags"><span>Bilingual</span><span>Project portfolio</span><span>Enquiry forms</span></div>
-          <div class="ft"><div class="stat"><b>05</b></div><a class="pill-btn pb-dark" href="https://mabanyedris.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
+          <div class="ft"><div class="stat"><b>06</b></div><a class="pill-btn pb-dark" href="https://mabanyedris.com" target="_blank" rel="noopener">Visit website <i aria-hidden="true"></i></a></div></div>
         <div class="im"><img src="assets/v2/p_mab.jpg" alt="Mabany Edris website" loading="lazy"></div>
       </article>
 
@@ -636,7 +655,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 <section class="cta" id="contact">
   <div class="cg">
     <div class="cbox rv"><h2 class="split">Looking for a product designer? <em>Send me a message.</em></h2>
-      <div class="bt"><a class="pill-btn pb-y" href="mailto:mohamedashrafud@gmail.com">Write to me <i aria-hidden="true"></i></a><span class="mono">● Available for work<br>mohamedashrafud@gmail.com</span></div></div>
+      <div class="bt"><a class="pill-btn pb-y" href="mailto:mohamedashrafud@gmail.com">Write to me <i aria-hidden="true"></i></a><div class="em"><span class="mono">mohamedashrafud@gmail.com</span><button type="button" class="copy">Copy email</button></div></div></div>
     <div class="cme rv"><span class="hand">let's talk ←</span><img src="assets/v2/cta.webp" alt="" loading="lazy"></div>
   </div>
 </section>
@@ -775,6 +794,9 @@ pcs.forEach(function(c,i){c.classList.toggle('act',i===step);
   mb.addEventListener('click',function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});
   links.forEach(function(a){a.addEventListener('click',function(){nv.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';});});
 })();
+/* email: copy button, and a copy on every mail link in case no mail app opens */
+(function(){var M='mohamedashrafud@gmail.com',t;function say(x){if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=x;t.classList.add('on');clearTimeout(say.k);say.k=setTimeout(function(){t.classList.remove('on');},2600);}
+document.addEventListener('click',function(e){var a=e.target.closest('.copy,a[href^="mailto:"]');if(!a)return;if(!navigator.clipboard){say(M);return;}navigator.clipboard.writeText(M).then(function(){say('Email copied: '+M);},function(){say(M);});});})();
 </script>
 
 <i id="end" hidden></i>
