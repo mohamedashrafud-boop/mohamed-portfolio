@@ -12,6 +12,8 @@
 <meta property="og:description" content="FlyDrive, a concept redesign of a car rental booking flow. UX audit, user flow and mobile UI by Mohamed Ashraf.">
 <meta property="og:image" content="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/v2/p_fly.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="expect" href="#end" blocking="render">
+<script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt');});</script>
 <style>
 :root{--bg:#F4F1EA;--ink:#111;--ink-2:#57534C;--ink-3:#6A655D;--line:rgba(17,17,17,.14);--y:#983C1F;--y-soft:#F1DDD5;--dark:#121212;--teal:#0C3B40;--tl:#17998A;--tl-soft:#DCEBE6;
 --display:"Schibsted Grotesk","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--r:22px;color-scheme:light;
@@ -145,6 +147,31 @@ img{height:auto}
 @property --p{syntax:'<percentage>';inherits:true;initial-value:50%}
 .mo .cmp.hint{animation:hint 1.8s .3s cubic-bezier(.45,0,.3,1)}
 @keyframes hint{0%,100%{--p:50%}35%{--p:72%}70%{--p:36%}}
+
+@view-transition{navigation:auto}
+::view-transition-group(case-cover){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.7,.15,1);border-radius:26px;overflow:clip}
+::view-transition-old(case-cover),::view-transition-new(case-cover){width:100%;height:100%;object-fit:cover}
+.cover,.stage{view-transition-name:case-cover}
+.top{view-transition-name:site-top;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.top.hid{transform:translateY(-130%)}
+.hero{padding-top:92px}.hero .crumb{margin-bottom:16px}
+.cover,.stage{margin-top:0}.cover{height:min(56vw,62vh);height:min(56vw,62svh)}.cover picture{display:block;height:100%}.cover img{height:112%;object-fit:cover;object-position:50% 62%;translate:0 calc(-5.3% + var(--sy,0)*5.3%)}
+.stage{height:clamp(380px,62vh,640px)}
+.htx{padding-top:clamp(36px,4.4vw,64px)}
+.pic img,.shot img{will-change:auto}
+a,button{-webkit-tap-highlight-color:transparent}
+.pill,.menu-b,.brand,.back,.rbtn button{transition:scale .25s,background .25s,color .25s}.pill:active,.menu-b:active,.brand:active,.back:active,.rbtn button:active{scale:.95}
+.vt .cover,.vt .stage .ph{opacity:1!important;translate:none!important;scale:none!important;transition:none!important}
+/* screens: the one in the middle leads */
+.rail{padding-inline:max(24px,calc(50% - 135px));scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.rail img{-webkit-user-drag:none}
+.mo .rail figure{scale:calc(1 - var(--f,0)*.1);opacity:calc(1 - var(--f,0)*.5);transform-origin:50% 40%}
+.rbtn{display:flex;gap:10px;justify-content:center;padding-top:14px}
+.rbtn button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;cursor:pointer;display:grid;place-items:center}
+.rbtn button::before{content:"";width:20px;height:20px;background:#fff;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
+.rbtn button:first-child::before{transform:scaleX(-1)}.rbtn button:hover{background:rgba(255,255,255,.14)}.rbtn button:disabled{opacity:.35;cursor:default}
+.rbtn button:focus-visible{outline-color:#fff}
+@media (max-width:900px){.hero{padding-top:78px}.cover{height:auto;aspect-ratio:4/3}.stage{height:400px}.stage .ph:nth-child(1),.stage .ph:nth-child(3){margin-top:46px}.rail{padding-inline:calc(50% - min(135px,36vw))}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.cover img{height:100%;translate:none}}
 </style>
 </head>
 <body>
@@ -160,6 +187,13 @@ img{height:auto}
 <section class="hero">
   <div class="wrap">
     <p class="crumb"><a class="back" href="index.html#work">All work</a><b>FlyDrive</b><span class="tag">Concept redesign</span></p>
+  </div>
+  <div class="stage" aria-hidden="true"><div class="row">
+    <div class="ph"><div><img src="assets/v2/fly_a_date.webp" width="780" height="1766" alt=""></div></div>
+    <div class="ph"><div><img src="assets/v2/fly_a_home.webp" width="780" height="1702" alt=""></div></div>
+    <div class="ph"><div><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt=""></div></div>
+  </div></div>
+  <div class="wrap htx">
     <div class="hsplit">
       <h1>Ask for the date before the car.</h1>
       <p class="lead">A design challenge: rework the booking flow of an existing car rental app in Saudi Arabia, where the brief reported people dropping off before they finished a booking.</p>
@@ -171,11 +205,6 @@ img{height:auto}
       <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
     </dl>
   </div>
-  <div class="stage" aria-hidden="true"><div class="row">
-    <div class="ph"><div><img src="assets/v2/fly_a_date.webp" width="780" height="1766" alt=""></div></div>
-    <div class="ph"><div><img src="assets/v2/fly_a_home.webp" width="780" height="1702" alt=""></div></div>
-    <div class="ph"><div><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt=""></div></div>
-  </div></div>
 </section>
 
 <section><div class="wrap">
@@ -244,6 +273,7 @@ img{height:auto}
     <figure><div class="ph sc"><div tabindex="0"><img src="assets/v2/fly_a_car.webp" width="780" height="2552" alt="Car details with return options and additional services" loading="lazy"></div></div><figcaption>Details<small>Return option and services</small></figcaption></figure>
     <figure><div class="ph sc"><div tabindex="0"><img src="assets/v2/fly_a_rev.webp" width="780" height="3322" alt="Review and payment with price breakdown and conditions" loading="lazy"></div></div><figcaption>Review and pay<small>Price breakdown, edit anything</small></figcaption></figure>
   </div>
+  <div class="rbtn"><button type="button" data-go="-1" aria-label="Previous screen"></button><button type="button" data-go="1" aria-label="Next screen"></button></div>
 </section>
 
 <section><div class="wrap nx">
@@ -260,6 +290,26 @@ img{height:auto}
   <div class="fl"><a href="index.html">Home</a><a href="index.html#work">All work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="mailto:mohamedashrafud@gmail.com">mohamedashrafud@gmail.com</a></div>
 </footer>
 <script>
+/* picture grows from the card, and back. The cover joins only while it is on screen */
+addEventListener('pageswap',function(e){var c=document.querySelector('.cover,.stage');if(!c)return;var r=c.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80||!e.activation||!/index\.html|\/$/.test(e.activation.entry.url.split(/[?#]/)[0]))c.style.viewTransitionName='none';});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="index.html"]');if(a&&!a.classList.contains('back'))try{sessionStorage.removeItem('case');}catch(x){}else{var n=e.target.closest('a[href$=".html"]');if(n&&/^[a-z-]+\.html$/.test(n.getAttribute('href'))&&!a)try{sessionStorage.setItem('case',n.getAttribute('href'));}catch(x){}}});
+/* header steps aside on the way down */
+(function(){var t=document.querySelector('.top'),n=document.getElementById('nav'),ly=scrollY,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=document.querySelector('.cover img'),k=false;
+addEventListener('scroll',function(){var y=scrollY,d=y-ly;if(Math.abs(d)>=6){ly=y;t.classList.toggle('hid',d>0&&y>140&&!n.classList.contains('open')&&!t.matches(':focus-within'));}
+if(cv&&!rm&&!k&&y<innerHeight*1.2){k=true;requestAnimationFrame(function(){k=false;cv.style.setProperty('--sy',Math.min(1,scrollY/(innerHeight*.8)).toFixed(3));});}},{passive:true});
+t.addEventListener('focusin',function(){t.classList.remove('hid');});})();
+/* swipe, drag, arrows or buttons move through the screens */
+(function(){var r=document.querySelector('.rail');if(!r)return;var f=[].slice.call(r.children),bt=[].slice.call(document.querySelectorAll('.rbtn button')),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0;
+function mid(i){return f[i].offsetLeft+f[i].offsetWidth/2-r.clientWidth/2;}
+function paint(){var c=r.scrollLeft+r.clientWidth/2,w=f[0].offsetWidth+26,b=9;f.forEach(function(e,i){var x=Math.abs(e.offsetLeft+e.offsetWidth/2-c)/w;if(x<b){b=x;cur=i;}e.style.setProperty('--f',Math.min(1,x).toFixed(3));});bt[0].disabled=cur===0;bt[1].disabled=cur===f.length-1;}
+function go(i){i=Math.max(0,Math.min(f.length-1,i));r.scrollTo({left:mid(i),behavior:rm?'auto':'smooth'});}
+r.style.position='relative';if(innerWidth>900)r.scrollLeft=mid(2);paint();addEventListener('load',function(){if(innerWidth>900&&scrollY<9)r.scrollLeft=mid(2);paint();});
+var q=false;r.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;paint();});}},{passive:true});addEventListener('resize',paint);
+bt.forEach(function(b){b.addEventListener('click',function(){go(cur+ +b.dataset.go);});});
+r.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(cur+(e.key==='ArrowRight'?1:-1));}});
+var d=null;r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,s:r.scrollLeft};});
+addEventListener('pointermove',function(e){if(!d)return;if(Math.abs(e.clientX-d.x)>4)r.classList.add('drag');r.scrollLeft=d.s-(e.clientX-d.x);});
+addEventListener('pointerup',function(){if(!d)return;var m=r.classList.contains('drag');d=null;if(m){var to=cur;go(to);setTimeout(function(){r.classList.remove('drag');},rm?0:420);}});})();
 (function(){var b=document.getElementById('menub'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';});
 var c=document.getElementById('cmp');if(c)c.querySelector('input').addEventListener('input',function(){c.style.setProperty('--p',this.value+'%');});})();
 (function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -267,7 +317,7 @@ var d=document,all=function(q){return [].slice.call(d.querySelectorAll(q));};d.d
 /* headings: words slide up one after the other */
 all('main h1,main h2,footer h2').forEach(function(h){var i=0;[].slice.call(h.childNodes).forEach(function(c){if(c.nodeType!==3)return;var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(d.createTextNode(w));return;}var a=d.createElement('span'),b=d.createElement('span');a.className='wm';b.className='wd';b.style.setProperty('--d',i++);b.textContent=w;a.appendChild(b);f.appendChild(a);});c.replaceWith(f);});h.dataset.mo='h';});
 /* blocks fade up; siblings follow each other */
-all('.crumb,main .lead,.meta>div,.audit figure,.steps li,.trip li,.dec>div,.nx li,.nums>div,.rail,.cmp').forEach(function(e){e.classList.add('rv');var k=e.parentNode.matches('.meta,.audit,.steps ol,.trip,.nx ul,.nums,.dec')?[].indexOf.call(e.parentNode.children,e):0;e.style.setProperty('--i',k);});
+all('.crumb,main .lead,.meta>div,.audit figure,.steps li,.trip li,.dec>div,.nx li,.nums>div,.cmp').forEach(function(e){e.classList.add('rv');var k=e.parentNode.matches('.meta,.audit,.steps ol,.trip,.nx ul,.nums,.dec')?[].indexOf.call(e.parentNode.children,e):0;e.style.setProperty('--i',k);});
 all('.cover,.stage .ph').forEach(function(e,i){e.classList.add('rise');e.style.setProperty('--i',i);});
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;x.target.classList.add('in');io.unobserve(x.target);});},{rootMargin:'0px 0px -8% 0px'});
 /* the hero plays on load, the rest when it scrolls into view */
@@ -276,5 +326,6 @@ all('.rv,.rise,[data-mo]').forEach(function(e){if(e.closest('.hero'))requestAnim
 var c=d.getElementById('cmp');if(c){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){c.classList.add('hint');o.disconnect();}},{threshold:.6});o.observe(c);c.addEventListener('pointerdown',function(){c.classList.remove('hint');});c.querySelector('input').addEventListener('input',function(){c.classList.remove('hint');});}
 })();
 </script>
+<i id="end" hidden></i>
 </body>
 </html>
