@@ -6,12 +6,15 @@
 <title>FlyDrive case study · Mohamed Ashraf</title>
 <meta name="description" content="FlyDrive, a concept redesign of a car rental booking flow. UX audit, user flow and mobile UI by Mohamed Ashraf.">
 <meta name="theme-color" content="#0C3B40">
+<link rel="alternate" hreflang="en" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/flydrive.html">
+<link rel="alternate" hreflang="ar" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/ar-flydrive.html">
+<link rel="alternate" hreflang="x-default" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/flydrive.html">
 <link rel="icon" type="image/png" href="assets/v2/favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="FlyDrive: ask for the date before the car">
 <meta property="og:description" content="FlyDrive, a concept redesign of a car rental booking flow. UX audit, user flow and mobile UI by Mohamed Ashraf.">
 <meta property="og:image" content="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/v2/p_fly.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@600&family=Inter:wght@400;500;600&display=swap">
 <link rel="expect" href="#end" blocking="render">
 <script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt');});</script>
 <style>
@@ -178,6 +181,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .copy{font:600 14.5px/1 Inter,system-ui,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;transition:background .25s,color .25s,scale .25s}.copy:hover{background:#fff;color:#111}.copy:active{scale:.95}
 .cover{margin:0 12px;border-radius:26px;overflow:hidden}.cover img{width:100%}main{padding-bottom:12px}main>.scr:last-child{margin-bottom:0}
+
+/* ---------- language switch ---------- */
+.lang{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:44px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.92);color:#111;font:600 14px/1 "IBM Plex Sans Arabic","Inter",system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px -14px rgba(0,0,0,.5);transition:background-color .25s,color .25s,scale .25s}.lang:hover{background:#111;color:#fff}.lang:active{scale:.95}
+.hlang{position:absolute;top:34px;right:calc(max(26%,330px) + 34px);z-index:4;animation:fade .6s .5s both}
+@media (min-width:901px) and (max-width:1300px){.hpanel nav{gap:0}.hpanel nav a{font-size:14px;padding:9px 6px}.hpanel .soc{gap:4px}.hpanel .soc a{width:34px;height:34px}}
+@media (max-width:900px){.hlang{display:none}.lang{min-height:44px}}
 </style>
 </head>
 <body>
@@ -185,6 +194,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   <a class="brand" href="index.html"><span aria-hidden="true"></span>Mohamed</a>
   <div class="navw">
     <nav class="nav" id="nav" aria-label="Main"><a class="on" href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+    <a class="lang" href="ar-flydrive.html" lang="ar" hreflang="ar">عربي</a>
     <button class="menu-b" id="menub" aria-expanded="false" aria-controls="nav">Menu</button>
     <a class="pill" href="mailto:mohamedashrafud@gmail.com">Hire me <i aria-hidden="true"></i></a>
   </div>

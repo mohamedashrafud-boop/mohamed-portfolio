@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دراسة حالة FlyDrive · محمد أشرف</title>
+<meta name="description" content="FlyDrive، إعادة تصميم تجريبية لرحلة حجز سيارة. مراجعة UX ورحلة استخدام وواجهة جوال، من تصميم محمد أشرف.">
+<meta name="theme-color" content="#0C3B40">
+<link rel="alternate" hreflang="en" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/flydrive.html">
+<link rel="alternate" hreflang="ar" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/ar-flydrive.html">
+<link rel="alternate" hreflang="x-default" href="https://mohamedashrafud-boop.github.io/mohamed-portfolio/flydrive.html">
+<meta property="og:locale" content="ar">
+<link rel="icon" type="image/png" href="assets/v2/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FlyDrive: اسأل عن التاريخ قبل السيارة">
+<meta property="og:description" content="FlyDrive، إعادة تصميم تجريبية لرحلة حجز سيارة. مراجعة UX ورحلة استخدام وواجهة جوال، من تصميم محمد أشرف.">
+<meta property="og:image" content="https://mohamedashrafud-boop.github.io/mohamed-portfolio/assets/v2/p_fly.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&family=Inter:wght@400;500;600&family=Playpen+Sans+Arabic:wght@600&display=swap">
+<link rel="expect" href="#end" blocking="render">
+<script>addEventListener('pagereveal',function(e){if(e.viewTransition)document.documentElement.classList.add('vt');});</script>
+<style>
+:root{--bg:#F4F1EA;--ink:#111;--ink-2:#57534C;--ink-3:#6A655D;--line:rgba(17,17,17,.14);--y:#983C1F;--y-soft:#F1DDD5;--dark:#121212;--teal:#0C3B40;--tl:#17998A;--tl-soft:#DCEBE6;
+--r:22px;color-scheme:light;
+--arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 10H3M9 4l-6 6 6 6'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,62px)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--ink-3)}
+.lead{color:var(--ink-2);font-size:clamp(16px,1.35vw,18px);max-width:58ch;margin-top:20px}
+section{padding:clamp(64px,9vw,120px) 0}
+.pill{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:6px 20px 6px 6px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;transition:background .25s}
+.pill i{width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center;transition:transform .3s,background .25s}
+.pill i::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
+.pill:hover{background:var(--y)}.pill:hover i{transform:rotate(45deg);background:var(--ink)}
+.u{font-weight:600;text-underline-offset:5px;display:inline-flex;min-height:44px;align-items:center}.u:hover{color:var(--y)}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px;text-decoration:none}
+.back::before{content:"";width:18px;height:18px;background:currentColor;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat;transform:scaleX(-1);transition:transform .25s}
+.back:hover::before{transform:scaleX(-1) translateX(-4px)}
+/* phone */
+.ph{position:relative;border-radius:34px;background:#0d0f10;padding:8px;box-shadow:0 30px 50px -30px rgba(12,40,44,.55)}
+.ph>div{border-radius:27px;overflow:hidden;aspect-ratio:390/810;background:#fff}
+.ph img{width:100%}
+.ph.sc>div{overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none}.ph.sc>div::-webkit-scrollbar{display:none}
+/* hero */
+.hero{padding:clamp(48px,6vw,84px) 0 0}
+.hero h1{font-size:clamp(44px,8vw,112px);letter-spacing:-.055em;line-height:.93;max-width:11ch}
+.hero .kick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:26px;font-weight:600}
+.tag{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--tl-soft);color:#0E5A52}
+.hsplit{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--ink);margin-top:48px;padding-top:18px}
+.meta dt{font-size:13px;color:var(--ink-3)}.meta dd{font-weight:600;font-size:15px;margin-top:3px;line-height:1.4}
+.stage{margin:48px 12px 0;border-radius:26px;background:var(--teal);overflow:hidden;position:relative;height:clamp(420px,48vw,680px)}
+.stage .row{position:absolute;right:50%;top:clamp(40px,6vw,90px);transform:translateX(50%);display:flex;gap:clamp(14px,2.6vw,38px)}
+.stage .ph{width:clamp(200px,23vw,310px);flex:none;box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.stage .ph:nth-child(1),.stage .ph:nth-child(3){margin-top:clamp(40px,6vw,86px)}
+/* audit */
+.audit{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px}
+.audit figure{margin:0}
+.audit .shot{border-radius:18px;overflow:hidden;aspect-ratio:390/620;border:1px solid var(--line);background:#fff}
+.audit .shot img{width:100%;filter:saturate(.75)}
+.audit h3{font-size:22px;letter-spacing:-.03em;margin:22px 0 10px}
+.audit li{padding:10px 0;border-top:1px solid var(--line);color:var(--ink-2);font-size:15px;line-height:1.5}
+/* flow */
+.flow{background:#fff;border-block:1px solid var(--line)}
+.steps{margin-top:48px;display:grid;gap:34px}
+.steps .lab{font-weight:600;margin-bottom:12px;display:block}
+.steps ol{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.steps li{position:relative;border-radius:14px;padding:16px;min-height:112px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.steps li b{font-family:var(--display);font-size:18px;letter-spacing:-.02em;line-height:1.15}
+.steps li span{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.steps .bad{background:var(--y-soft)}.steps .bad span{color:#7A2F17;font-weight:500}
+.steps .new li{background:var(--tl-soft)}.steps .new .hot{background:var(--tl);background:#0F766B;color:#fff}.steps .new .hot span{color:#fff}
+.steps .new{grid-template-columns:2fr 1fr 1fr 1fr}
+/* decisions */
+.dec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center;padding:clamp(44px,6vw,80px) 0;border-top:1px solid var(--line)}
+.dec:first-of-type{margin-top:56px}
+.dec h3{font-size:clamp(28px,3vw,42px);line-height:1.04}
+.dec p{color:var(--ink-2);margin-top:18px;max-width:46ch}
+.dec .why{color:var(--ink);font-weight:500}
+.ba{display:grid;grid-template-columns:1fr 1.18fr;gap:24px;align-items:end}
+.ba figcaption{font-weight:600;font-size:14px;margin-bottom:12px}
+.ba figure{margin:0}.ba .old{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:390/760;background:#fff}
+.ba .old img{width:100%;filter:saturate(.75)}
+.crops{display:grid;gap:16px}
+.crop{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);position:relative}
+.crop img{width:100%;position:absolute;right:0}
+.crop figcaption{position:absolute;right:12px;bottom:10px;background:var(--ink);color:#fff;border-radius:99px;font-size:13px;padding:3px 11px;margin:0;font-weight:500}
+/* screens */
+.scr{background:var(--teal);color:#fff;margin:0 12px;border-radius:26px;overflow:hidden}
+.scr .lead{color:rgba(255,255,255,.8)}
+.rail{display:flex;gap:26px;overflow-x:auto;padding:48px max(24px,calc((100% - 1192px)/2)) 24px;scroll-snap-type:x proximity;scrollbar-color:rgba(255,255,255,.4) transparent}
+.rail figure{margin:0;flex:0 0 min(270px,72vw);scroll-snap-align:center}
+.rail figcaption{margin-top:18px;font-weight:600;font-size:15px}.rail small{display:block;font-weight:400;font-size:14px;color:rgba(255,255,255,.76);line-height:1.45}
+/* next */
+.nx{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,90px)}
+.nx li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.nx li b{font-weight:600}.nx li span{color:var(--ink-2)}
+footer{background:var(--dark);color:#fff;margin:0 12px 12px;border-radius:26px;padding:clamp(40px,6vw,76px) clamp(24px,5vw,64px)}
+footer .fin{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+footer .pill{background:var(--y)}footer .pill i{background:#fff}footer .pill i::before{background:var(--y)}footer .pill:hover{background:#fff;color:var(--ink)}footer .pill:hover i{background:var(--y)}footer .pill:hover i::before{background:#fff}
+footer .u:hover{color:#E58A66}
+footer .act{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding-inline:20px}.hsplit,.dec,.nx{grid-template-columns:1fr}.hsplit{gap:24px}
+ .meta{grid-template-columns:1fr 1fr}
+ .stage{height:470px}.stage .ph:nth-child(1),.stage .ph:nth-child(3){margin-top:56px}
+ .audit{grid-template-columns:1fr;gap:52px}.audit .shot{aspect-ratio:390/440}
+ .steps ol,.steps .new{grid-template-columns:1fr}.steps li{min-height:0;flex-direction:row;align-items:baseline;gap:16px}.steps li b{flex:0 0 40%}.steps li span{flex:1}
+ .ba{gap:14px}.ph{border-radius:26px;padding:6px}.ph>div{border-radius:20px}
+}
+@media (max-width:520px){.nx li{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* site header, same as the home page */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 22px) 32px 0;pointer-events:none;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.03em;text-decoration:none;padding:4px 4px 4px 16px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.brand span{width:34px;height:34px;border-radius:50%;background:var(--y) url('assets/v2/av.jpg') center/cover;box-shadow:0 0 0 2px #fff}
+.navw{display:flex;gap:10px;align-items:center}
+.nav{display:flex;gap:2px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:4px;border-radius:999px;box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.nav a{font-size:13.5px;font-weight:500;padding:8px 15px;border-radius:999px;text-decoration:none;color:var(--ink-2);transition:background .2s,color .2s}
+.nav a:hover{background:rgba(17,17,17,.06);color:var(--ink)}.nav a.on{background:var(--ink);color:#fff}
+.menu-b{display:none;border:0;font:600 14px var(--body);color:var(--ink);cursor:pointer;background:#fff;border-radius:999px;min-height:44px;padding:12px 18px;box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.navw .pill{min-height:42px;font-size:14px;padding:5px 18px 5px 5px}.navw .pill i{width:30px;height:30px}
+.hero{padding-top:clamp(112px,10vw,140px)}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.back{margin-left:6px}
+.nextp{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer .fl{display:flex;gap:8px 26px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px}
+footer .fl a{color:rgba(255,255,255,.85);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}footer .fl a:hover{color:#E58A66}
+@media (max-width:900px){
+ .top{padding-inline:16px}.brand{min-height:44px}.menu-b{display:inline-block}.navw .pill{display:none}
+ .nav{display:none;position:absolute;top:72px;left:16px;flex-direction:column;padding:8px;border-radius:18px;min-width:200px;background:#fff}
+ .nav.open{display:flex}.nav a{padding:12px 16px;font-size:15px}
+}
+
+img{height:auto}
+.scr{margin-bottom:12px}
+.phs{align-items:start}
+/* ---------- motion: same feel as the home page. Only on when JS runs and motion is allowed ---------- */
+.mo .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .16em .04em;margin:-.04em 0 -.16em -.04em}
+.mo .wd{display:inline-block;translate:0 115%}
+.mo .in .wd{translate:none;transition:translate .8s calc(var(--d)*45ms) cubic-bezier(.2,.8,.2,1)}
+.mo .rv{opacity:0;translate:0 26px}
+.mo .rv.in{opacity:1;translate:none;transition:opacity .7s ease,translate .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.mo .rise{opacity:0;translate:0 60px;scale:.97}
+.mo .rise.in{opacity:1;translate:none;scale:none;transition:opacity .8s ease,translate 1s cubic-bezier(.2,.8,.2,1),scale 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.35s + var(--i,0)*130ms)}
+@property --p{syntax:'<percentage>';inherits:true;initial-value:50%}
+.mo .cmp.hint{animation:hint 1.8s .3s cubic-bezier(.45,0,.3,1)}
+@keyframes hint{0%,100%{--p:50%}35%{--p:72%}70%{--p:36%}}
+
+@view-transition{navigation:auto}
+::view-transition-group(case-cover){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.7,.15,1);border-radius:26px;overflow:clip}
+::view-transition-old(case-cover),::view-transition-new(case-cover){width:100%;height:100%;object-fit:cover}
+.cover,.stage{view-transition-name:case-cover}
+.top{view-transition-name:site-top;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.top.hid{transform:translateY(-130%)}
+.hero{padding-top:92px}.hero .crumb{margin-bottom:16px}
+.cover,.stage{margin-top:0}.cover{height:min(56vw,62vh);height:min(56vw,62svh)}.cover picture{display:block;height:100%}.cover img{height:112%;object-fit:cover;object-position:50% 62%;translate:0 calc(-5.3% + var(--sy,0)*5.3%)}
+.stage{height:clamp(380px,62vh,640px)}
+.htx{padding-top:clamp(36px,4.4vw,64px)}
+.pic img,.shot img{will-change:auto}
+a,button{-webkit-tap-highlight-color:transparent}
+.pill,.menu-b,.brand,.back,.rbtn button{transition:scale .25s,background .25s,color .25s}.pill:active,.menu-b:active,.brand:active,.back:active,.rbtn button:active{scale:.95}
+.vt .cover,.vt .stage .ph{opacity:1!important;translate:none!important;scale:none!important;transition:none!important}
+/* screens: the one in the middle leads */
+.rail{padding-inline:max(24px,calc(50% - 135px));scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.rail img{-webkit-user-drag:none}
+.mo .rail figure{scale:calc(1 - var(--f,0)*.1);opacity:calc(1 - var(--f,0)*.5);transform-origin:50% 40%}
+.rbtn{display:flex;gap:10px;justify-content:center;padding-top:14px}
+.rbtn button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;cursor:pointer;display:grid;place-items:center}
+.rbtn button::before{content:"";width:20px;height:20px;background:#fff;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
+.rbtn button:first-child::before{transform:scaleX(-1)}.rbtn button:hover{background:rgba(255,255,255,.14)}.rbtn button:disabled{opacity:.35;cursor:default}
+.rbtn button:focus-visible{outline-color:#fff}
+@media (max-width:900px){.hero{padding-top:78px}.cover{height:auto;aspect-ratio:4/3}.stage{height:400px}.stage .ph:nth-child(1),.stage .ph:nth-child(3){margin-top:46px}.rail{padding-inline:calc(50% - min(135px,36vw))}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.cover img{height:100%;translate:none}}
+
+/* ---------- copy email ---------- */
+.toast{position:fixed;right:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translate(50%,24px);z-index:90;background:#111;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:12px 20px;font:600 14px/1.3 var(--body);max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast.on{opacity:1;transform:translate(50%,0)}
+.copy{font:600 14.5px/1 var(--body);color:inherit;background:none;border:1px solid currentColor;border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;transition:background .25s,color .25s,scale .25s}.copy:hover{background:#fff;color:#111}.copy:active{scale:.95}
+.cover{margin:0 12px;border-radius:26px;overflow:hidden}.cover img{width:100%}main{padding-bottom:12px}main>.scr:last-child{margin-bottom:0}
+
+/* ---------- Arabic: fonts, line heights, no letter spacing ---------- */
+:root{--display:"Schibsted Grotesk","Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;--mono:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;--hand:"Playpen Sans Arabic","IBM Plex Sans Arabic",cursive}
+*{letter-spacing:0!important}
+body{line-height:1.75}
+bdi,.mail{unicode-bidi:isolate}
+.sec-h h2,.stmt h2,.abg h2,.fg h2,.cbox h2,.pc h3,.wc h3,.rcard h3,.hpanel h1,.srow h3,h1,h2,h3{font-weight:700;line-height:1.32}
+.stmt h2{font-size:clamp(32px,4.7vw,72px);max-width:19ch;line-height:1.35}
+.sec-h h2,.abg h2,.fg h2{font-size:clamp(33px,4vw,58px)}
+.cbox h2{font-size:clamp(34px,4.3vw,66px)}
+.wc h3{font-size:clamp(34px,3.9vw,58px);line-height:1.25}
+.wc p,.pc p,.cols p,.sec-h p,.srow p,.ri p,.still p,details p,.abg p{line-height:1.8}
+.wc p{font-size:15.5px}.cols h3,.ri b,summary{font-weight:600;line-height:1.5}
+.hpanel h1{font-weight:600;font-size:clamp(21px,1.75vw,27px);line-height:1.55}
+.hpanel .lab,.vpdf,.avail2 span,.hbot .role{font-size:14px}
+.trust p{line-height:1.6}.hname{line-height:1.1;top:9%}
+.hname .tag{line-height:1.5;font-size:14px}
+.big{line-height:1.2;padding-top:10px;margin-top:34px;font-weight:700}
+.split .wm{padding:.12em .03em .3em;margin:-.12em -.03em -.3em}
+.mo .wm{padding:.12em .04em .3em;margin:-.12em -.04em -.3em}.mo .wd{translate:0 130%}.mo .in .wd{translate:none}
+@media (prefers-reduced-motion:no-preference){.split:not(.in) .wd{transform:translateY(130%)}}
+.mk b{font-size:26px!important;line-height:1.95}
+.facts b{line-height:1.3}.stat b{line-height:1.2}
+.gn{font-family:"Schibsted Grotesk",sans-serif}
+.pill-btn,.pill,.nav a,.menu-b,.copy,.lang{line-height:1.4}
+.toast{unicode-bidi:plaintext}
+/* compare slider keeps its physical direction */
+.cmp .cl{clip-path:inset(0 0 0 var(--p))}.cmp .hd{left:var(--p);right:auto}.cmp .hd::after{left:50%;right:auto;transform:translate(-50%,-50%)}
+.hname,.big{font-weight:800}
+.hme{scale:-1 1}
+.hname .tag{font-weight:500;top:12%}
+h1,h2,h3,.sec-h h2,.stmt h2,.abg h2,.fg h2,.cbox h2{line-height:1.42}
+.hpanel h1{line-height:1.6;font-size:clamp(20px,1.6vw,24px)}.rcard h3{font-weight:600;font-size:clamp(21px,1.9vw,27px);line-height:1.55}
+.wc h3{line-height:1.3}
+
+.tags span,.chips span,.tools span{line-height:1.5}
+.facts b{text-align:right}.trust p{max-width:130px}
+.big{line-height:1}
+@media (max-width:900px){.hname .tag{top:3%}.hname{top:88px}.hme{top:104px}.wc .tags{max-height:31px}.mk b{font-size:20px!important;line-height:2.2}.wc p{font-size:15px;line-height:1.7}}
+@media (min-width:600px) and (max-width:900px){.hme{top:130px}}
+.htx h1{line-height:1.32;font-size:clamp(38px,6.3vw,88px);max-width:12ch}
+.dec h3{line-height:1.4;font-size:clamp(25px,2.7vw,37px)}
+.lanes b,.steps li b{line-height:1.45;font-weight:600}.lanes b{font-size:15.5px}.lanes span,.steps li span{line-height:1.6}
+.meta dd,.audit li,.rail small,.rec small{line-height:1.65}
+.trip .pic img{object-position:0 0}.terms div{grid-template-columns:130px 1fr}
+.big{line-height:.82;margin-top:24px}
+
+/* ---------- language switch ---------- */
+.lang{display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:44px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.92);color:#111;font:600 14px/1 "Inter",system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px -14px rgba(0,0,0,.5);transition:background-color .25s,color .25s,scale .25s}.lang:hover{background:#111;color:#fff}.lang:active{scale:.95}
+.hlang{position:absolute;top:34px;left:calc(max(26%,330px) + 34px);z-index:4;animation:fade .6s .5s both}
+@media (min-width:901px) and (max-width:1300px){.hpanel nav{gap:0}.hpanel nav a{font-size:14px;padding:9px 6px}.hpanel .soc{gap:4px}.hpanel .soc a{width:34px;height:34px}}
+@media (max-width:900px){.hlang{display:none}.lang{min-height:44px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="ar.html"><span aria-hidden="true"></span>محمد</a>
+  <div class="navw">
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية"><a class="on" href="ar.html#work">أعمالي</a><a href="ar.html#about">عني</a><a href="ar.html#contact">تواصل</a></nav>
+    <a class="lang" href="flydrive.html" lang="en" hreflang="en">EN</a>
+    <button class="menu-b" id="menub" aria-expanded="false" aria-controls="nav">القائمة</button>
+    <a class="pill" href="mailto:mohamedashrafud@gmail.com">وظّفني <i aria-hidden="true"></i></a>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="crumb"><a class="back" href="ar.html#work">كل الأعمال</a><b>FlyDrive</b><span class="tag">إعادة تصميم تجريبية</span></p>
+  </div>
+  <div class="stage" aria-hidden="true"><div class="row">
+    <div class="ph"><div><img src="assets/v2/fly_a_date.webp" width="780" height="1766" alt=""></div></div>
+    <div class="ph"><div><img src="assets/v2/fly_a_home.webp" width="780" height="1702" alt=""></div></div>
+    <div class="ph"><div><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt=""></div></div>
+  </div></div>
+  <div class="wrap htx">
+    <div class="hsplit">
+      <h1>اسأل عن التاريخ قبل السيارة.</h1>
+      <p class="lead">تحدي تصميم: إعادة بناء رحلة الحجز في تطبيق قائم لتأجير السيارات في السعودية، حيث ذكر ملف المشروع أن المستخدمين يتركون الحجز قبل إكماله.</p>
+    </div>
+    <dl class="meta">
+      <div><dt>دوري</dt><dd>مراجعة UX، رحلة الاستخدام، مخططات أولية، UI</dd></div>
+      <div><dt>المنصة</dt><dd>تطبيق جوال</dd></div>
+      <div><dt>السنة</dt><dd>2024</dd></div>
+      <div><dt>الأدوات</dt><dd>Figma, FigJam</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <h2>ما الذي كان يعطّل الحجز</h2>
+  <p class="lead">مررت على التطبيق الأصلي شاشة شاشة، كشخص يريد استئجار سيارة لعدة أيام، وكتبت كل نقطة اضطررت فيها للتوقف والتفكير.</p>
+  <div class="audit">
+    <figure><div class="shot"><img src="assets/v2/fly_b_home.webp" width="586" height="1310" alt="الشاشة الرئيسية الأصلية ببانر ترحيب وثلاث خدمات تأجير" loading="lazy"></div>
+      <h3>الرئيسية</h3><ul><li>أول ما تراه رسالة ترحيب، لا الحجز.</li><li>لا مكان لتحديد متى وأين تحتاج السيارة.</li></ul></figure>
+    <figure><div class="shot"><img src="assets/v2/fly_b_list.webp" width="676" height="1425" alt="قائمة السيارات الأصلية مقسمة حسب شركة التأجير" loading="lazy"></div>
+      <h3>قائمة السيارات</h3><ul><li>السيارات مقسمة حسب شركة التأجير، فمقارنة سيارتين تعني التنقل بين الشركات.</li><li>لا يمكن البحث عن موديل.</li></ul></figure>
+    <figure><div class="shot"><img src="assets/v2/fly_b_car.webp" width="733" height="1640" alt="شاشة السيارة الأصلية بالسعر وزر الحجز" loading="lazy"></div>
+      <h3>تفاصيل السيارة</h3><ul><li>صفحة واضحة، لكن التواريخ لا تظهر إلا بعدها.</li><li>ليس واضحًا كيف تغيّر الخدمة من هنا.</li></ul></figure>
+  </div>
+</div></section>
+
+<section class="flow"><div class="wrap">
+  <h2>خطوة واحدة كانت في غير مكانها</h2>
+  <p class="lead">رسمت الرحلة من فتح التطبيق إلى الدفع. أكثر نقطة تراجعت فيها التجربة كانت التاريخ: يختار المستخدم السيارة أولًا، ثم يخبر التطبيق متى يحتاجها.</p>
+  <div class="steps">
+    <div><span class="lab">قبل</span><ol>
+      <li><b>الخدمة</b><span>واضحة وبلا عوائق</span></li>
+      <li><b>السيارة</b><span>خيارات كثيرة بلا بحث</span></li>
+      <li class="bad"><b>التاريخ</b><span>متأخر جدًا في الرحلة</span></li>
+      <li><b>المراجعة</b><span>نص كثير</span></li>
+      <li><b>الدفع</b><span>أصبح بعيدًا</span></li></ol></div>
+    <div><span class="lab">بعد</span><ol class="new">
+      <li class="hot"><b>الخدمة والمكان والتاريخ</b><span>معًا، في الشاشة الرئيسية</span></li>
+      <li><b>السيارة</b><span>قائمة قابلة للبحث</span></li>
+      <li><b>التفاصيل</b><span>الخدمات في مكان واحد</span></li>
+      <li><b>المراجعة والدفع</b><span>شاشة واحدة قابلة للتعديل</span></li></ol></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>أربعة قرارات</h2>
+  <div class="dec"><div>
+      <h3>البداية بالمكان والوقت</h3>
+      <p>الشاشة الرئيسية تبدأ الآن بالحجز نفسه: نوع التأجير والموقع والتواريخ والتوصيل أو الاستلام. ورسالة الترحيب تشارك مساحتها مع العروض بدل أن تأخذ مساحة وحدها.</p>
+      <p class="why">كل سيارة تظهر بعد ذلك تكون للرحلة التي يفكر فيها المستخدم فعلًا.</p></div>
+    <div class="ba"><figure><figcaption>قبل</figcaption><div class="old"><img src="assets/v2/fly_b_home.webp" width="586" height="1310" alt="الشاشة الرئيسية الأصلية" loading="lazy"></div></figure>
+      <figure><figcaption>بعد</figcaption><div class="ph"><div><img src="assets/v2/fly_a_home.webp" width="780" height="1702" alt="الشاشة الرئيسية الجديدة بنوع التأجير والموقع والتواريخ وخيار التوصيل" loading="lazy"></div></div></figure></div></div>
+  <div class="dec"><div>
+      <h3>السيارة أولًا، لا الشركة</h3>
+      <p>الناس تبحث عن نوع سيارة. كل بطاقة تعرض السيارة الآن بحجم كبير، وفوقها عدد المقاعد وناقل الحركة والمسافة اليومية، وإجمالي الرحلة بجانب سعر اليوم. أما شركة التأجير فانتقلت إلى سطر صغير بالأسفل.</p>
+      <p class="why">تنازلت عن رؤية سيارات كثيرة معًا مقابل القدرة على مقارنتها جيدًا.</p></div>
+    <div class="ba"><figure><figcaption>قبل</figcaption><div class="old"><img src="assets/v2/fly_b_list.webp" width="676" height="1425" alt="القائمة الأصلية حسب الشركة" loading="lazy"></div></figure>
+      <figure><figcaption>بعد</figcaption><div class="ph"><div><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt="القائمة الجديدة ببطاقات كبيرة وبحث وفلاتر" loading="lazy"></div></div></figure></div></div>
+  <div class="dec"><div>
+      <h3>البحث أولًا، ثم الفلترة</h3>
+      <p>الفلتر الأصلي كان صعب الاستخدام ولم يكن هناك بحث. الآن يوجد حقل بحث يقبل اسم الموديل أو الشركة، وتحته أكثر الخيارات استخدامًا كأزرار صغيرة تُلغى بلمسة واحدة.</p></div>
+    <div class="crops"><figure class="crop" style="margin:0;aspect-ratio:390/122"><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt="حقل البحث وأزرار الفلترة في قائمة السيارات" style="top:-106%"></figure></div></div>
+  <div class="dec"><div>
+      <h3>حرية تغيير الرأي</h3>
+      <p>ذكر ملف المشروع أن المستخدمين يجدون صعوبة في تعديل الحجز. الآن يبقى المكان والتواريخ أعلى القائمة وصفحة السيارة، ولكل جزء في المراجعة زر تعديل خاص.</p>
+      <p class="why">الرجوع خطوة لا يجب أن يضيّع ما اختاره المستخدم.</p></div>
+    <div class="crops">
+      <figure class="crop" style="margin:0;aspect-ratio:390/96"><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt="ملخص الرحلة القابل للتعديل في قائمة السيارات" style="top:-46%"></figure>
+      <figure class="crop" style="margin:0;aspect-ratio:390/186"><img src="assets/v2/fly_a_rev.webp" width="780" height="3322" alt="تفاصيل الحجز القابلة للتعديل في شاشة المراجعة" style="top:-208%"></figure></div></div>
+</div></section>
+
+<section class="scr"><div class="wrap"><h2>رحلة الحجز كاملة</h2><p class="lead">خمس شاشات من فتح التطبيق إلى الدفع. الشاشات الطويلة يمكن تمريرها داخل الجوال.</p></div>
+  <div class="rail" tabindex="0" role="region" aria-label="الشاشات النهائية">
+    <figure><div class="ph"><div><img src="assets/v2/fly_a_home.webp" width="780" height="1702" alt="الرئيسية" loading="lazy"></div></div><figcaption>الرئيسية<small>أين ومتى وكيف</small></figcaption></figure>
+    <figure><div class="ph"><div><img src="assets/v2/fly_a_date.webp" width="780" height="1766" alt="اختيار التاريخ" loading="lazy"></div></div><figcaption>التواريخ<small>الاستلام والإرجاع في تقويم واحد</small></figcaption></figure>
+    <figure><div class="ph"><div><img src="assets/v2/fly_a_list.webp" width="780" height="1702" alt="قائمة السيارات" loading="lazy"></div></div><figcaption>السيارات<small>بحث وفلاتر وإجمالي الرحلة</small></figcaption></figure>
+    <figure><div class="ph sc"><div tabindex="0"><img src="assets/v2/fly_a_car.webp" width="780" height="2552" alt="تفاصيل السيارة مع خيارات الإرجاع والخدمات الإضافية" loading="lazy"></div></div><figcaption>التفاصيل<small>خيار الإرجاع والخدمات</small></figcaption></figure>
+    <figure><div class="ph sc"><div tabindex="0"><img src="assets/v2/fly_a_rev.webp" width="780" height="3322" alt="المراجعة والدفع مع تفاصيل السعر والشروط" loading="lazy"></div></div><figcaption>المراجعة والدفع<small>تفاصيل السعر وتعديل أي شيء</small></figcaption></figure>
+  </div>
+  <div class="rbtn"><button type="button" data-go="-1" aria-label="الشاشة السابقة"></button><button type="button" data-go="1" aria-label="الشاشة التالية"></button></div>
+</section>
+
+<section><div class="wrap nx">
+  <div><h2>ما كنت سأختبره بعد ذلك</h2><p class="lead">هذا مشروع تجريبي لم يصل إلى مستخدمين حقيقيين، فلا توجد أرقام استخدام أعرضها. الخطوة التالية كانت تجربة النموذج مع ناس تستأجر سيارات، والتأكد من ثلاثة أشياء.</p></div>
+  <ul>
+    <li><b>هل الترتيب الجديد أسرع؟</b><span>الوقت وعدد اللمسات حتى إتمام الحجز، بين الرحلة القديمة والجديدة.</span></li>
+    <li><b>هل يجد الناس السيارة المناسبة؟</b><span>نطلب موديلًا محددًا ونرى هل يبحثون أم يفلترون أم يتصفحون.</span></li>
+    <li><b>هل يستطيعون تغيير التاريخ؟</b><span>نطلب تعديلًا في خطوة المراجعة ونرى هل يستخدمون زر التعديل أم يرجعون.</span></li>
+  </ul>
+</div></section>
+</main>
+<footer>
+  <div class="fin"><h2>المشروع التالي:<br>صاد</h2><div class="act"><a class="pill" href="ar-saad.html">شاهد دراسة الحالة <i aria-hidden="true"></i></a><a class="u" href="https://www.behance.net/gallery/258347097/FlyDrive-Car-Rental-App-UIUX-Case-Study" target="_blank" rel="noopener">FlyDrive على Behance</a></div></div>
+  <div class="fl"><a href="ar.html">الرئيسية</a><a href="ar.html#work">كل الأعمال</a><a href="ar.html#about">عني</a><a href="ar.html#contact">تواصل</a><button type="button" class="copy">نسخ الإيميل</button></div>
+</footer>
+<script>
+/* email: copy button, and a copy on every mail link in case no mail app opens */
+(function(){var M='mohamedashrafud@gmail.com',t;function say(x){if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t);}t.textContent=x;t.classList.add('on');clearTimeout(say.k);say.k=setTimeout(function(){t.classList.remove('on');},2600);}
+document.addEventListener('click',function(e){var a=e.target.closest('.copy,a[href^="mailto:"]');if(!a)return;if(!navigator.clipboard){say(M);return;}navigator.clipboard.writeText(M).then(function(){say('تم نسخ الإيميل: '+M);},function(){say(M);});});})();
+/* picture grows from the card, and back. The cover joins only while it is on screen */
+addEventListener('pageswap',function(e){var c=document.querySelector('.cover,.stage');if(!c)return;var r=c.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80||!e.activation||!/ar\.html|\/$/.test(e.activation.entry.url.split(/[?#]/)[0]))c.style.viewTransitionName='none';});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="ar.html"]');if(a&&!a.classList.contains('back'))try{sessionStorage.removeItem('case');}catch(x){}else{var n=e.target.closest('a[href$=".html"]');if(n&&/^[a-z-]+\.html$/.test(n.getAttribute('href'))&&!a)try{sessionStorage.setItem('case',n.getAttribute('href'));}catch(x){}}});
+/* header steps aside on the way down */
+(function(){var t=document.querySelector('.top'),n=document.getElementById('nav'),ly=scrollY,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=document.querySelector('.cover img'),k=false;
+addEventListener('scroll',function(){var y=scrollY,d=y-ly;if(Math.abs(d)>=6){ly=y;t.classList.toggle('hid',d>0&&y>140&&!n.classList.contains('open')&&!t.matches(':focus-within'));}
+if(cv&&!rm&&!k&&y<innerHeight*1.2){k=true;requestAnimationFrame(function(){k=false;cv.style.setProperty('--sy',Math.min(1,scrollY/(innerHeight*.8)).toFixed(3));});}},{passive:true});
+t.addEventListener('focusin',function(){t.classList.remove('hid');});})();
+/* swipe, drag, arrows or buttons move through the screens */
+(function(){var r=document.querySelector('.rail');if(!r)return;var f=[].slice.call(r.children),bt=[].slice.call(document.querySelectorAll('.rbtn button')),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=0;
+function mid(i){return f[i].offsetLeft+f[i].offsetWidth/2-r.clientWidth/2;}
+function paint(){var c=r.scrollLeft+r.clientWidth/2,w=f[0].offsetWidth+26,b=9;f.forEach(function(e,i){var x=Math.abs(e.offsetLeft+e.offsetWidth/2-c)/w;if(x<b){b=x;cur=i;}e.style.setProperty('--f',Math.min(1,x).toFixed(3));});bt[0].disabled=cur===0;bt[1].disabled=cur===f.length-1;}
+function go(i){i=Math.max(0,Math.min(f.length-1,i));r.scrollTo({left:mid(i),behavior:rm?'auto':'smooth'});}
+r.style.position='relative';if(innerWidth>900)r.scrollLeft=mid(2);paint();addEventListener('load',function(){if(innerWidth>900&&scrollY<9)r.scrollLeft=mid(2);paint();});
+var q=false;r.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;paint();});}},{passive:true});addEventListener('resize',paint);
+bt.forEach(function(b){b.addEventListener('click',function(){go(cur+ +b.dataset.go);});});
+r.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(cur+(e.key==='ArrowRight'?-1:1));}});
+var d=null;r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,s:r.scrollLeft};});
+addEventListener('pointermove',function(e){if(!d)return;if(Math.abs(e.clientX-d.x)>4)r.classList.add('drag');r.scrollLeft=d.s-(e.clientX-d.x);});
+addEventListener('pointerup',function(){if(!d)return;var m=r.classList.contains('drag');d=null;if(m){var to=cur;go(to);setTimeout(function(){r.classList.remove('drag');},rm?0:420);}});})();
+(function(){var b=document.getElementById('menub'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'إغلاق':'القائمة';});
+var c=document.getElementById('cmp');if(c)c.querySelector('input').addEventListener('input',function(){c.style.setProperty('--p',this.value+'%');});})();
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var d=document,all=function(q){return [].slice.call(d.querySelectorAll(q));};d.documentElement.classList.add('mo');
+/* headings: words slide up one after the other */
+all('main h1,main h2,footer h2').forEach(function(h){var i=0;[].slice.call(h.childNodes).forEach(function(c){if(c.nodeType!==3)return;var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(d.createTextNode(w));return;}var a=d.createElement('span'),b=d.createElement('span');a.className='wm';b.className='wd';b.style.setProperty('--d',i++);b.textContent=w;a.appendChild(b);f.appendChild(a);});c.replaceWith(f);});h.dataset.mo='h';});
+/* blocks fade up; siblings follow each other */
+all('.crumb,main .lead,.meta>div,.audit figure,.steps li,.trip li,.dec>div,.ch>div,.lanes,.lanes li,.rec,.nx li,.nums>div,.cmp').forEach(function(e){e.classList.add('rv');var k=e.parentNode.matches('.meta,.audit,.steps ol,.trip,.nx ul,.nums,.dec,.ch,.lanes')?[].indexOf.call(e.parentNode.children,e):0;e.style.setProperty('--i',k);});
+all('.cover,.stage .ph').forEach(function(e,i){e.classList.add('rise');e.style.setProperty('--i',i);});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;x.target.classList.add('in');io.unobserve(x.target);});},{rootMargin:'0px 0px -8% 0px'});
+/* the hero plays on load, the rest when it scrolls into view */
+all('.rv,.rise,[data-mo]').forEach(function(e){if(e.closest('.hero'))requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add('in');});});else io.observe(e);});
+/* the compare slider moves once to show it can be dragged */
+var c=d.getElementById('cmp');if(c){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){c.classList.add('hint');o.disconnect();}},{threshold:.6});o.observe(c);c.addEventListener('pointerdown',function(){c.classList.remove('hint');});c.querySelector('input').addEventListener('input',function(){c.classList.remove('hint');});}
+})();
+</script>
+<i id="end" hidden></i>
+</body>
+</html>
